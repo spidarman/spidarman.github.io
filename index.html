@@ -82,6 +82,12 @@ button.carta:disabled{cursor:default}
 .punti b{display:block;font:900 48px/1 Besley,serif}
 details{background:#fff;color:var(--ink);border-radius:18px;padding:12px 18px}
 summary{font-weight:800;cursor:pointer;padding:6px 0}
+#storia{grid-column:1/-1;margin-top:40px;padding-top:36px;border-top:3px solid var(--sole);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 48px}
+#storia h2{grid-column:1/-1;font-size:clamp(30px,4.5vw,48px)}
+#storia .ricordo{font:700 clamp(22px,2.7vw,32px)/1.35 Besley,Georgia,serif;color:var(--sole);margin:0}
+#storia div p{margin:0 0 16px;font-size:17px;line-height:1.65;max-width:68ch}
+#storia div .fonti{font-size:14px;margin:0}
+@media(max-width:900px){#storia{grid-template-columns:minmax(0,1fr)}}
 /* cruciverba */
 #cg{display:grid;gap:2px;width:100%;max-width:min(600px,84vh);margin:auto}
 #cg button{aspect-ratio:1;border:0;padding:0;border-radius:4px;background:#fff;position:relative;font-size:clamp(15px,4.4vw,26px);font-weight:800}
@@ -138,6 +144,17 @@ summary{font-weight:800;cursor:pointer;padding:6px 0}
 <div id="tav"><div class="mano pc" id="hp" aria-hidden="true"></div><div class="mezzo"><div class="posta" id="posta"></div><div class="mazzo" id="mazzo"></div></div><p class="msg" id="bm" role="status" style="text-align:center;margin:0"></p><div class="mano" id="hm"></div></div>
 <div class="lato"><div class="punti" id="pt"></div><p id="vin" style="font-weight:700"></p><div class="tasti"><button id="bn">Nuova partita</button></div>
 <details><summary>Regole e punti</summary><p>Si gioca una carta a testa e non c'è obbligo di rispondere al seme. Prende la briscola più alta; se non ci sono briscole, prende la carta più alta del seme giocato per primo. Chi prende pesca per primo e apre la mano dopo.</p><p>Asso 11, tre 10, re 4, cavallo 3, fante 2; le altre carte valgono 0 e contano in ordine di numero. I punti in tutto sono 120: vince chi arriva almeno a 61.</p></details></div>
+<article id="storia">
+<h2>La storia della briscola</h2>
+<p class="ricordo">La briscola mi ricorda le estati della mia infanzia, quando ci riunivamo al bar per giocarci. E in genere mi ricorda le estati dell'Italia meridionale.</p>
+<div>
+<p>Dove e quando sia nata di preciso non si sa. Lo storico dei giochi David Parlett la considera una discendente, cambiata di poco, della <i>brusquembille</i>, un gioco francese le cui regole furono stampate a Parigi nel 1718. I punti erano già quelli: undici per l'asso, dieci per la carta subito sotto, poi quattro, tre e due per le figure.</p>
+<p>Anche il nome viene probabilmente dalla Francia, da <i>brisque</i>. Secondo il linguista Paolo Di Giovine, i francesi l'avrebbero preso a loro volta dal basso tedesco, forse nel Seicento, durante le guerre nei Paesi Bassi.</p>
+<p>Una delle tracce italiane più antiche porta al Sud. In un libro uscito a Napoli nel 1787, l'abate Berardo Quartapelle racconta di un giovane di Teramo, allora nel Regno di Napoli, sordo e muto dalla nascita, che giocava a briscola e sapeva contare i punti. Fante due, cavallo tre, re quattro, tre dieci, asso undici: gli stessi di oggi.</p>
+<p>Si racconta anche che a portarla nei nostri porti siano stati i marinai olandesi. È una storia che circola, ma senza prove.</p>
+<p class="fonti">Fonti: <a href="https://en.wikipedia.org/wiki/Brusquembille">Brusquembille</a> e <a href="https://en.wikipedia.org/wiki/Briscola">Briscola</a> su Wikipedia, che citano Parlett; <a href="https://iris.uniroma1.it/handle/11573/475684">Di Giovine, 1985</a>; <a href="https://www.ilfattoquotidiano.it/2014/02/24/la-briscola-nel-settecento-la-giocavano-i-sordomuti/891709/">Il Fatto Quotidiano, 2014</a>, per il libro di Quartapelle.</p>
+</div>
+</article>
 </section>
 
 <section id="v-cruciverba" class="gioco" hidden>
