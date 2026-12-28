@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Strumenti di Spidar</title>
+<meta name="description" content="Quattro strumenti da usare nel browser del telefono: bussola, livella, altimetro e metronomo, ognuno con la sua storia e le istruzioni per usarlo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc933'/%3E%3Ctext x='16' y='25' text-anchor='middle' font-family='Georgia,serif' font-weight='900' font-size='26' fill='%231a1240'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@700;900&family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1a1240;--sole:#ffc933;--viola:#5a2be0;--rosa:#ff8cc0;--verde:#0b7a75;--arancio:#ff8a3d;--cielo:#5cc8ff;--bg:var(--arancio);--fg:var(--ink);--riga:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:500 17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+body[data-v=bussola]{--bg:var(--viola);--fg:#fff;--riga:var(--sole)}
+body[data-v=livella]{--bg:var(--verde);--fg:#fff;--riga:var(--sole)}
+body[data-v=altimetro]{--bg:var(--cielo)}
+body[data-v=metronomo]{--bg:var(--rosa)}
+h1,h2,h3{font-family:Besley,Georgia,serif;font-weight:900;margin:0;line-height:1.05}
+a{color:inherit;text-underline-offset:4px}
+button,input,select{font:700 16px/1.2 Manrope,system-ui,sans-serif;color:var(--ink)}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--riga);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:0 20px;max-width:1200px;margin:auto;padding:10px 16px}
+nav a{font-weight:700;padding:10px 0;text-decoration-thickness:1px}
+nav a[aria-current]{text-decoration-thickness:4px}
+main{max-width:1200px;margin:auto;padding:8px 16px 64px}
+/* menu */
+#v-menu h1{font-size:clamp(50px,11vw,120px);letter-spacing:-.03em}
+#v-menu>p{font-size:20px;font-weight:700;margin:8px 0 28px}
+#porte{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+#porte a{border-radius:24px;padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .15s;background:var(--viola);color:#fff}
+#porte a:nth-child(2){background:var(--verde)}
+#porte a:nth-child(3){background:var(--cielo);color:var(--ink)}
+#porte a:nth-child(4){background:var(--rosa);color:var(--ink)}
+#porte a:hover{transform:translateY(-6px)}
+#porte svg{width:100%;height:auto;margin-bottom:12px}
+#porte h2{font-size:26px}
+#porte p{margin:0;line-height:1.45}
+#porte b{margin-top:auto;padding-top:14px;text-decoration:underline;text-underline-offset:4px}
+/* strumento */
+.strum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:20px 56px;align-items:start}
+.strum>h1{font-size:clamp(40px,7vw,72px);grid-column:1/-1}
+.quadro{text-align:center}
+.quadro svg{display:block;width:100%;max-width:min(460px,70vh);margin:0 auto}
+.lett{font:900 clamp(44px,9vw,68px)/1.1 Besley,Georgia,serif;margin:14px 0 0}
+.lett:empty{display:none}
+.sotto{font-weight:700;font-size:18px;margin:2px 0 0;min-height:1.6em}
+.msg{font-weight:700;margin:14px 0 0}
+.msg:empty{display:none}
+.tasti{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.quadro .tasti{justify-content:center}
+.tasti button,.campi button{background:#fff;border:0;border-radius:14px;padding:12px 18px;min-height:48px}
+.tasti button.si{background:var(--ink);color:#fff}
+body[data-v=bussola] .tasti button.si,body[data-v=livella] .tasti button.si{background:var(--sole);color:var(--ink)}
+.uso h2{font-size:30px}
+.uso ol{padding-left:1.3em;margin:14px 0}
+.uso li{margin:8px 0;padding-left:4px}
+.uso li::marker{font-weight:800}
+.uso p{margin:12px 0}
+.campi{margin-top:26px;padding-top:20px;border-top:3px solid var(--riga)}
+.campi h3{font-size:22px}
+.campi p{margin:8px 0 12px}
+.campi form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.campi label{font-weight:700;font-size:15px;display:grid;gap:4px;flex:1 1 140px}
+.campi input{width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-size:18px}
+.storia{grid-column:1/-1;margin-top:36px;padding-top:32px;border-top:3px solid var(--riga);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 56px}
+.storia h2{font-size:clamp(32px,4.6vw,52px)}
+.storia p{margin:0 0 16px;line-height:1.7;max-width:66ch}
+.storia .fonti{font-size:14px;margin:0;line-height:1.6}
+/* metronomo */
+#mt-n{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:10px}
+#mt-n button{width:56px;height:56px;border:0;border-radius:50%;background:#fff;font-size:28px;line-height:1}
+#mt-n .lett{margin:0;min-width:3ch}
+#mt-r{display:block;width:100%;max-width:460px;height:44px;margin:6px auto 0;accent-color:var(--ink)}
+#mt-b{display:flex;justify-content:center;gap:10px;margin:12px 0 0;padding:0;list-style:none;height:26px;align-items:center}
+#mt-b li{width:18px;height:18px;border-radius:50%;background:#fff}
+#mt-b li:first-child{width:24px;height:24px}
+#mt-b li.ora{background:var(--ink)}
+.quadro .tasti label{display:flex;align-items:center;gap:8px;font-weight:700}
+select{min-height:48px;border:0;border-radius:14px;background:#fff;padding:0 14px}
+@media(max-width:1000px){#porte{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.strum,.storia{grid-template-columns:minmax(0,1fr)}.strum{gap:20px}.quadro svg{max-width:min(380px,52vh)}}
+@media(max-width:600px){#porte{grid-template-columns:minmax(0,1fr)}#porte a{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:18px;align-content:center}#porte svg{grid-row:1/4;margin:0;align-self:center}#porte b{padding-top:6px}nav a:nth-child(n+3){display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-v="menu">
+<nav aria-label="Pagine"><a href="https://spidermarblog.wordpress.com/">Torna a Spidar</a><a href="#menu">Tutti gli strumenti</a><a href="#bussola">Bussola</a><a href="#livella">Livella</a><a href="#altimetro">Altimetro</a><a href="#metronomo">Metronomo</a></nav>
+<main>
+<section id="v-menu">
+<h1>Strumenti</h1><p>Per orientarsi, mettere in piano, salire e andare a tempo.</p>
+<div id="porte">
+<a href="#bussola"><svg id="i-bussola" viewBox="0 0 240 190" aria-hidden="true"><circle cx="120" cy="95" r="84" fill="#fff"/><circle cx="120" cy="95" r="84" fill="none" stroke="#ffc933" stroke-width="12"/><g fill="#1a1240"><circle cx="120" cy="30" r="5"/><circle cx="120" cy="160" r="5"/><circle cx="55" cy="95" r="5"/><circle cx="185" cy="95" r="5"/></g><g transform="rotate(35 120 95)"><path d="M120 34l17 61h-34z" fill="#ff8cc0"/><path d="M120 156l17-61h-34z" fill="#5a2be0"/></g><circle cx="120" cy="95" r="8" fill="#1a1240"/></svg><h2>Bussola</h2><p>Trova il nord e il vento della tua direzione.</p><b>Apri la bussola</b></a>
+<a href="#livella"><svg id="i-livella" viewBox="0 0 240 190" aria-hidden="true"><rect x="12" y="50" width="216" height="90" rx="14" fill="#ffc933"/><rect x="52" y="70" width="136" height="50" rx="25" fill="#c9ee4b"/><ellipse cx="126" cy="91" rx="25" ry="16" fill="#fff"/><path d="M92 70v50M148 70v50" stroke="#1a1240" stroke-width="5"/><circle cx="32" cy="95" r="7" fill="#1a1240"/><circle cx="208" cy="95" r="7" fill="#1a1240"/></svg><h2>Livella</h2><p>Controlla se un piano o una mensola sono dritti.</p><b>Apri la livella</b></a>
+<a href="#altimetro"><svg id="i-altimetro" viewBox="0 0 240 190" aria-hidden="true"><path d="M8 182L84 44l34 58 28-42 86 122z" fill="#5a2be0"/><path d="M84 44l22 38-14 9-10-9-12 11-9-7zM146 60l19 27-11 8-9-8-11 5-5-6z" fill="#fff"/><path d="M84 44V10" stroke="#1a1240" stroke-width="5" stroke-linecap="round"/><path d="M84 10l36 11-36 11z" fill="#ff8a3d"/></svg><h2>Altimetro</h2><p>A che quota sei, dal GPS o dalla pressione.</p><b>Apri l'altimetro</b></a>
+<a href="#metronomo"><svg id="i-metronomo" viewBox="0 0 240 190" aria-hidden="true"><path d="M92 10h56l36 172H56z" fill="#5a2be0"/><path d="M99 34h42l19 98H80z" fill="#ffc933"/><path d="M120 146L158 26" stroke="#1a1240" stroke-width="6" stroke-linecap="round"/><path d="M134 58l25 8-7 23-25-8z" fill="#fff" stroke="#1a1240" stroke-width="4" stroke-linejoin="round"/><circle cx="120" cy="146" r="9" fill="#fff"/></svg><h2>Metronomo</h2><p>Tieni il tempo da 30 a 240 battiti al minuto.</p><b>Apri il metronomo</b></a>
+</div>
+</section>
+
+<section id="v-bussola" class="strum" hidden>
+<h1>Bussola</h1>
+<div class="quadro">
+<svg viewBox="-160 -168 320 328" role="img" aria-label="Quadrante della bussola"><circle r="150" fill="#fff"/><circle r="150" fill="none" stroke="#ffc933" stroke-width="10"/><g id="bu-rosa"></g><path d="M0 -140l-13 -26h26z" fill="#1a1240" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+<p class="lett" id="bu-g"></p><p class="sotto" id="bu-d"></p>
+<p class="msg" id="bu-m" role="status"></p>
+<div class="tasti"><button class="si" id="bu-a" hidden>Attiva la bussola</button></div>
+</div>
+<div class="uso"><h2>Come si usa</h2>
+<ol>
+<li>Apri questa pagina dal telefono e, se compare, premi <b>Attiva la bussola</b> e consenti l'accesso ai sensori.</li>
+<li>Tieni il telefono piatto sul palmo, con lo schermo verso l'alto.</li>
+<li>Il triangolo in alto segna la direzione verso cui punta il telefono. La punta rosa indica sempre il nord.</li>
+<li>Con una mappa, gira su te stesso finché la N arriva sotto il triangolo, poi orienta la carta con il nord in avanti.</li>
+</ol>
+<p>Se l'ago sembra sbagliato, muovi il telefono disegnando un otto nell'aria. Allontanati da auto, calamite, cuffie e custodie con chiusura magnetica: basta poco per ingannarla.</p>
+<p>Il nord magnetico non coincide con quello geografico. In Italia la differenza è di pochi gradi, trascurabile per una passeggiata.</p></div>
+<article class="storia"><h2>La storia della bussola</h2><div>
+<p>Le prime bussole nascono in Cina, durante la dinastia Han, tra il II secolo a.C. e il I d.C. Erano fatte di magnetite, una pietra naturalmente magnetica. Il primo riferimento sicuro a un ago magnetizzato è del 1088, e pochi decenni dopo, tra il 1111 e il 1117, un altro testo cinese racconta che la bussola si usava in mare.</p>
+<p>In Europa la descrive intorno al 1190 l'inglese Alexander Neckam, che parla di un ago usato dai marinai. Nel 1269 Pietro Peregrino di Maricourt ne spiega due tipi nella sua lettera sul magnete: uno galleggiante e uno a secco, con l'ago su un perno.</p>
+<p>Poi arriva Amalfi. Lì, verso il 1300, i naviganti sarebbero passati alla bussola a secco, chiusa in una scatola con la rosa dei venti. La tradizione ne dà il merito a un amalfitano, Flavio Gioia, ma con ogni probabilità non è mai esistito. Nel 1511 un umanista scrisse che, «secondo Flavio», l'uso del magnete era stato inventato ad Amalfi. Parlava dello storico Flavio Biondo. Una virgola spostata trasformò la fonte nell'inventore.</p>
+<p>I nomi dei venti che leggi sotto il quadrante, da Tramontana a Maestrale, sono quelli della rosa dei venti mediterranea.</p>
+<p class="fonti">Fonti: <a href="https://en.wikipedia.org/wiki/History_of_the_compass">History of the compass</a> e <a href="https://en.wikipedia.org/wiki/Flavio_Gioja">Flavio Gioja</a> su Wikipedia.</p>
+</div></article>
+</section>
+
+<section id="v-livella" class="strum" hidden>
+<h1>Livella</h1>
+<div class="quadro">
+<svg viewBox="-160 -160 320 320" role="img" aria-label="Livella a bolla"><g id="li-tutto">
+<g id="li-tubo"><rect x="-150" y="-150" width="300" height="64" rx="32" fill="#ffc933"/><rect x="-138" y="-140" width="276" height="44" rx="22" fill="#c9ee4b"/><ellipse id="li-b1" cy="-119" rx="27" ry="16" fill="#fff"/><path d="M-31 -140v44M31 -140v44" stroke="#1a1240" stroke-width="4"/></g>
+<g id="li-tondo"><circle cy="36" r="116" fill="#ffc933"/><circle cy="36" r="104" fill="#c9ee4b"/><path d="M-104 36h72M32 36h72M0 -68v72M0 68v72" stroke="#1a1240" stroke-width="2"/><circle id="li-b2" cy="36" r="25" fill="#fff"/><circle cy="36" r="31" fill="none" stroke="#1a1240" stroke-width="4"/></g></g></svg>
+<p class="lett" id="li-g"></p><p class="sotto" id="li-d"></p>
+<p class="msg" id="li-m" role="status"></p>
+<div class="tasti"><button class="si" id="li-a" hidden>Attiva la livella</button></div>
+</div>
+<div class="uso"><h2>Come si usa</h2>
+<ol>
+<li>Apri questa pagina dal telefono e, se compare, premi <b>Attiva la livella</b>.</li>
+<li><b>Per un tavolo o un ripiano</b> appoggia il telefono sdraiato, con lo schermo verso l'alto, e guarda la bolla rotonda.</li>
+<li><b>Per una mensola o un quadro</b> appoggia il telefono di taglio, sul bordo, e guarda la bolla nel tubo in alto.</li>
+<li>La bolla va sempre verso il lato più alto. Quando sta tra i segni e leggi <b>In bolla</b>, sei in piano.</li>
+</ol>
+<p>Togli la custodia e fai attenzione alla sporgenza della fotocamera: se il telefono dondola, spostala fuori dal bordo del ripiano.</p>
+<div class="campi"><h3>Taratura</h3>
+<p>Si fa come con le livelle vere. Appoggia il telefono sdraiato su un ripiano fermo e premi il pulsante. Poi giralo di mezzo giro sullo stesso punto e premi di nuovo.</p>
+<div class="tasti"><button id="li-t" disabled>Prima misura</button><button id="li-z" hidden>Togli la taratura</button></div>
+<p class="msg" id="li-tm" role="status"></p></div></div>
+<article class="storia"><h2>La storia della livella</h2><div>
+<p>La livella a bolla è l'invenzione di un francese curioso di tutto, Melchisédech Thévenot. Ci arrivò studiando il comportamento dei liquidi nei tubi sottili, e all'inizio del 1661 ne parlava già nelle lettere a Christiaan Huygens. Nel giro di un anno la fece conoscere a Robert Hooke, a Londra, e a Vincenzo Viviani, l'allievo di Galileo, a Firenze.</p>
+<p>La sua era un tubicino di vetro grosso come un mignolo, pieno di alcol e montato su un regolo di pietra. Fu Huygens a notare che cosa mancava: una leggera curva del vetro. È quella curva a riportare la bolla al centro, perché lì sta il punto più alto.</p>
+<p>L'alcol non era un capriccio. Scorre meglio dell'acqua, quindi la bolla si muove in fretta e si ferma nel punto giusto, e con il freddo non gela spaccando il vetro.</p>
+<p>Per diventare uno strumento comune dovette aspettare il Settecento, quando si imparò a costruirla bene. Quella che hai in mano non ha né vetro né alcol: è un sensore di movimento a dire al telefono dov'è il basso. Il modo di controllarla, girandola di mezzo giro, è rimasto lo stesso.</p>
+<p class="fonti">Fonti: <a href="https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/thevenot-melchisedech">Thévenot, Melchisédech</a> su Encyclopedia.com; <a href="https://en.wikipedia.org/wiki/Spirit_level">Spirit level</a> su Wikipedia.</p>
+</div></article>
+</section>
+
+<section id="v-altimetro" class="strum" hidden>
+<h1>Altimetro</h1>
+<div class="quadro">
+<svg viewBox="-160 -160 320 320" role="img" aria-label="Quadrante dell'altimetro"><circle r="154" fill="#1a1240"/><g id="al-q"></g><g id="al-l1"><path d="M-9 0L-6 -66 0 -82 6 -66 9 0z" fill="#ff8a3d"/></g><g id="al-l2"><path d="M-5 18L-4 -112 0 -126 4 -112 5 18z" fill="#fff"/></g><circle r="11" fill="#ffc933"/></svg>
+<p class="lett" id="al-g"></p><p class="sotto" id="al-d"></p>
+<p class="msg" id="al-m" role="status"></p>
+<div class="tasti"><button class="si" id="al-a">Misura con il GPS</button><button id="al-t" hidden>Quota del terreno</button></div>
+</div>
+<div class="uso"><h2>Come si usa</h2>
+<ol>
+<li>Vai all'aperto, con il cielo libero sopra di te. Premi <b>Misura con il GPS</b> e consenti l'accesso alla posizione.</li>
+<li>Aspetta qualche secondo: più satelliti trova, più la quota è precisa.</li>
+<li>Sul quadrante la lancetta bianca lunga fa un giro ogni 1000 metri, quella arancione corta ogni 10.000.</li>
+<li>Se il tuo dispositivo non dà la quota, premi <b>Quota del terreno</b>: la legge da una mappa del rilievo, partendo dalla tua posizione.</li>
+</ol>
+<p>Il GPS misura meglio la posizione che l'altezza, e può sbagliare di decine di metri. In più, su molti telefoni Android la quota non parte dal livello del mare ma da un modello teorico della Terra, e in Italia può risultare una quarantina di metri più alta. Per questo c'è la taratura qui sotto.</p>
+<p>La posizione resta sul tuo dispositivo. Solo se premi <b>Quota del terreno</b> viene inviata a Open-Meteo, il servizio che conosce il rilievo. Non usare questa pagina dove una quota sbagliata può metterti in pericolo.</p>
+<div class="campi"><h3>Taratura</h3><p>Se conosci la quota esatta, per esempio da un cartello, scrivila dopo aver misurato: correggo le letture del GPS.</p>
+<form id="al-f1"><label>Quota vera, in metri<input id="al-v" inputmode="decimal" autocomplete="off"></label><button>Tara</button><button type="button" id="al-z" hidden>Togli la taratura</button></form><p class="msg" id="al-tm" role="status"></p></div>
+<div class="campi"><h3>Dalla pressione</h3><p>Funziona anche al computer, come un altimetro di una volta. Scrivi la pressione letta su un barometro e quella al livello del mare, che trovi nei bollettini meteo.</p>
+<form id="al-f2"><label>Qui, in hPa<input id="al-p" inputmode="decimal" autocomplete="off" placeholder="900"></label><label>Al mare, in hPa<input id="al-p0" inputmode="decimal" autocomplete="off" value="1013,25"></label><button>Calcola</button></form><p class="msg" id="al-pm" role="status"></p></div></div>
+<article class="storia"><h2>La storia dell'altimetro</h2><div>
+<p>L'altimetro comincia da un tubo di mercurio. Intorno al 1643 Evangelista Torricelli, che era succeduto a Galileo a Firenze, inventa il barometro. Blaise Pascal ha un'idea: se a reggere il mercurio è il peso dell'aria, in montagna, dove sopra la testa di aria ce n'è meno, la colonna deve scendere.</p>
+<p>Il 19 settembre 1648 fa provare suo cognato, Florin Périer. Un tubo resta in un convento di Clermont, sorvegliato da un frate. L'altro sale sul Puy de Dôme, circa 900 metri più in alto. In cima il mercurio è più basso di circa otto centimetri, mentre al convento non si è mosso. Da quel giorno misurare la pressione vuol dire anche misurare la quota.</p>
+<p>Il mercurio, però, è scomodo da portare in giro. Nel 1844 il francese Lucien Vidi costruisce il barometro aneroide, senza liquidi: una scatoletta di metallo che si deforma con la pressione. È il cuore degli altimetri con le lancette.</p>
+<p>Il salto successivo si fa in volo. Paul Kollsman, tedesco emigrato negli Stati Uniti, progetta un altimetro molto più preciso di quelli del suo tempo. Il 24 settembre 1929 Jimmy Doolittle lo ha a bordo quando decolla, vola e atterra guardando soltanto gli strumenti. La finestrella in cui i piloti regolano la pressione del giorno si chiama ancora «finestra di Kollsman».</p>
+<p class="fonti">Fonti: <a href="https://www.lindahall.org/about/news/scientist-of-the-day/florin-perier">Florin Périer</a>, Linda Hall Library; <a href="https://en.wikipedia.org/wiki/Barometer">Barometer</a> e <a href="https://en.wikipedia.org/wiki/Paul_Kollsman">Paul Kollsman</a> su Wikipedia; <a href="https://airandspace.si.edu/collection-objects/sensitive-altimeter-kollsman-model-21/nasm_A19570042000">Smithsonian</a>. Quota del terreno: <a href="https://open-meteo.com/">Open-Meteo</a>, con il <a href="https://doi.org/10.5270/ESA-c5d3d65">modello Copernicus DEM GLO-90</a>.</p>
+</div></article>
+</section>
+
+<section id="v-metronomo" class="strum" hidden>
+<h1>Metronomo</h1>
+<div class="quadro">
+<svg viewBox="-150 -10 300 270" aria-hidden="true"><path d="M-42 0h84l58 250h-200z" fill="#5a2be0"/><path d="M-33 24h66l36 160h-138z" fill="#ffc933"/><g id="mt-p"><path d="M0 200V6" stroke="#1a1240" stroke-width="6" stroke-linecap="round"/><path id="mt-w" d="M-18 -13h36l-6 26h-24z" fill="#fff" stroke="#1a1240" stroke-width="4" stroke-linejoin="round"/></g><path d="M-85 184h170l15 66h-200z" fill="#5a2be0"/><circle cy="200" r="9" fill="#fff"/></svg>
+<ol id="mt-b" aria-hidden="true"></ol>
+<div id="mt-n"><button id="mt-m" aria-label="Un battito in meno">−</button><p class="lett" id="mt-g">90</p><button id="mt-x" aria-label="Un battito in più">+</button></div>
+<p class="sotto" id="mt-d"></p>
+<input type="range" id="mt-r" min="30" max="240" value="90" aria-label="Battiti al minuto">
+<div class="tasti"><button class="si" id="mt-a">Avvia</button><button id="mt-t">Batti il tempo</button><label>Misura <select id="mt-s"><option value="1">Senza accento</option><option value="2">2 battiti</option><option value="3">3 battiti</option><option value="4" selected>4 battiti</option><option value="5">5 battiti</option><option value="6">6 battiti</option><option value="7">7 battiti</option></select></label></div>
+<p class="msg" id="mt-e" role="status"></p>
+</div>
+<div class="uso"><h2>Come si usa</h2>
+<ol>
+<li>Scegli i battiti al minuto con il cursore o con i tasti − e +. Sullo spartito li trovi come «♩ = 90».</li>
+<li>Se hai in testa un brano ma non sai a che velocità va, premi <b>Batti il tempo</b> a ritmo, almeno quattro volte.</li>
+<li>Scegli quanti battiti ha la misura: il primo suona più acuto.</li>
+<li>Premi <b>Avvia</b>. Al computer basta la barra spaziatrice.</li>
+</ol>
+<p>Per studiare un passaggio difficile, parti da una velocità a cui ti riesce senza errori e sali di pochi battiti alla volta. Ogni tanto spegnilo e prova da solo: serve ad allenare il tempo che hai dentro, non a sostituirlo.</p>
+<p>Se non senti nulla, alza il volume e controlla che il telefono non sia in modalità silenziosa.</p></div>
+<article class="storia"><h2>La storia del metronomo</h2><div>
+<p>Che un pendolo tenga il tempo lo aveva studiato Galileo. Il primo a portarlo nella musica è un francese, Étienne Loulié, nel 1696: il suo «chronomètre» era un pendolo con un peso regolabile. Aveva due difetti, però: non faceva rumore e dopo un po' si fermava.</p>
+<p>La soluzione arriva ad Amsterdam nel 1814. Dietrich Nikolaus Winkel scopre che un'asta con un peso sopra e uno sotto il perno oscilla lentamente anche se è corta. Così lo strumento può stare su un pianoforte. Winkel ne regala un esemplare all'istituto scientifico olandese, ma non protegge l'idea.</p>
+<p>Lo fa un altro. Johann Nepomuk Mälzel, inventore di automi e uomo d'affari, aggiunge una scala numerata, brevetta il «metronomo» nel 1815 e l'anno dopo comincia a produrlo a Parigi. Il nome che resta è il suo. Alla morte di Winkel, nel 1826, una rivista francese scrisse che lo strumento avrebbe dovuto portare il nome dell'olandese.</p>
+<p>Beethoven, che con Mälzel aveva litigato, se ne entusiasmò: nel 1817 pubblicò i tempi di metronomo delle sue prime otto sinfonie. Alcuni sono così veloci che i musicisti ne discutono ancora. Brahms, invece, delle indicazioni di metronomo non si fidava.</p>
+<p class="fonti">Fonti: <a href="https://en.wikipedia.org/wiki/Metronome">Metronome</a> e <a href="https://en.wikipedia.org/wiki/Dietrich_Nikolaus_Winkel">Dietrich Nikolaus Winkel</a> su Wikipedia; <a href="https://www.classical-music.com/articles/who-invented-the-metronome">BBC Music Magazine</a>.</p>
+</div></article>
+</section>
+</main>
+<script src="strumenti.js?v=1"></script>
+</body>
+</html>
