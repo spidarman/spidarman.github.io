@@ -87,6 +87,10 @@ summary{font-weight:800;cursor:pointer;padding:6px 0}
 #storia{grid-column:1/-1;margin-top:40px;padding-top:36px;border-top:3px solid var(--sole);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 48px}
 #storia h2{grid-column:1/-1;font-size:clamp(30px,4.5vw,48px)}
 #storia .ricordo{font:700 clamp(22px,2.7vw,32px)/1.35 Besley,Georgia,serif;color:var(--sole);margin:0}
+#detto{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:center;margin:28px 0 0;padding:20px;background:#075e5a;border-radius:24px}
+#detto svg{display:block;width:100%;transform:rotate(-6deg)}
+#detto p{margin:0}
+#detto q{display:block;font:700 21px/1.35 Besley,Georgia,serif;margin:4px 0 8px;quotes:"«" "»"}
 #storia div p{margin:0 0 16px;font-size:17px;line-height:1.65;max-width:68ch}
 #storia div .fonti{font-size:14px;margin:0}
 @media(max-width:900px){#storia{grid-template-columns:minmax(0,1fr)}}
@@ -149,7 +153,10 @@ summary{font-weight:800;cursor:pointer;padding:6px 0}
 <details><summary>Regole e punti</summary><p>Si gioca una carta a testa e non c'è obbligo di rispondere al seme. Prende la briscola più alta; se non ci sono briscole, prende la carta più alta del seme giocato per primo. Chi prende pesca per primo e apre la mano dopo.</p><p>Asso 11, tre 10, re 4, cavallo 3, fante 2; le altre carte valgono 0 e contano in ordine di numero. I punti in tutto sono 120: vince chi arriva almeno a 61.</p></details></div>
 <article id="storia">
 <h2>La storia della briscola</h2>
+<section class="mio">
 <p class="ricordo">La briscola mi ricorda le estati della mia infanzia, quando ci riunivamo al bar per giocarci. E in genere mi ricorda le estati dell'Italia meridionale.</p>
+<figure id="detto"><span role="img" aria-label="Due di spade"></span><figcaption><p>Spesso diciamo:</p><q>Vali quanto un due di spade quando la briscola è a coppe.</q><p>Cioè niente: è la carta più bassa, e non è nemmeno di briscola.</p></figcaption></figure>
+</section>
 <div>
 <p>Dove e quando sia nata di preciso non si sa. Lo storico dei giochi David Parlett la considera una discendente, cambiata di poco, della <i>brusquembille</i>, un gioco francese le cui regole furono stampate a Parigi nel 1718. I punti erano già quelli: undici per l'asso, dieci per la carta subito sotto, poi quattro, tre e due per le figure.</p>
 <p>Anche il nome viene probabilmente dalla Francia, da <i>brisque</i>. Secondo il linguista Paolo Di Giovine, i francesi l'avrebbero preso a loro volta dal basso tedesco, forse nel Seicento, durante le guerre nei Paesi Bassi.</p>
@@ -320,6 +327,7 @@ function prendi(){
 $('hm').onclick=e=>{const c=e.target.closest('button');if(c&&!c.disabled)gioca(0,+c.dataset.c)};
 $('bn').onclick=e=>sicuro(e.currentTarget,!S.bri.fine&&S.bri.pio+S.bri.ppc>0,()=>{S.bri=nuovaB();passo()});
 
+$('detto').firstChild.innerHTML=carta(21);
 $('bs').onclick=()=>$('storia').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 
 /* ---------- Cruciverba ---------- */
