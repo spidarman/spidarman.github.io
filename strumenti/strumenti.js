@@ -3,7 +3,9 @@ const $=id=>document.getElementById(id),RAD=Math.PI/180;
 const num=(x,d=0)=>x.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
 const leggi=s=>{s=s.trim().replace(/\s/g,'');if(s.includes(',')||/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'').replace(',','.');return s===''?NaN:Number(s)};
 const ricorda=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('strumenti-'+k));v===null?localStorage.removeItem('strumenti-'+k):localStorage.setItem('strumenti-'+k,JSON.stringify(v))}catch{return null}};
-const VISTE=['menu','bussola','livella','altimetro','metronomo'];
+/* ogni strumento si registra qui: apri quando la pagina si mostra, chiudi quando si lascia */
+const APRI={},CHIUDI=[];
+const VISTE=[...document.querySelectorAll('main>section')].map(x=>x.id.slice(2));
 let vista='menu';
 
 /* schermo acceso mentre uno strumento lavora */
@@ -18,32 +20,32 @@ async function sveglio(si){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vuoleVeglia)sveglio(true)});
 
-/* sensori di orientamento, condivisi da bussola e livella */
-let ascolto=null,attesa=0;
+/* sensori di orientamento e movimento */
+let ascolto=null,eventi=[],attesa=0;
 const angoloSchermo=()=>screen.orientation?.angle??window.orientation??0;
 function spegniSensori(){
-  if(ascolto){removeEventListener('deviceorientation',ascolto);removeEventListener('deviceorientationabsolute',ascolto);ascolto=null}
+  for(const t of eventi)removeEventListener(t,ascolto);
+  eventi=[];ascolto=null;
   clearTimeout(attesa);
 }
-function accendiSensori(usa,manca){
+function accendiSensori(tipi,usa,manca){
   spegniSensori();
   let visto=false;
   ascolto=e=>{if(usa(e)&&!visto){visto=true;clearTimeout(attesa);sveglio(true)}};
-  addEventListener('deviceorientation',ascolto);
-  addEventListener('deviceorientationabsolute',ascolto);
+  eventi=tipi;for(const t of tipi)addEventListener(t,ascolto);
   attesa=setTimeout(()=>{if(!visto)manca()},3000);
 }
 /* alcuni browser danno i dati subito, altri solo dopo un tocco: ascolto comunque e, se esiste, offro anche il pulsante */
-const chiedePermesso=()=>typeof window.DeviceOrientationEvent?.requestPermission==='function';
 const concesso={};
-function preparaSensori(pre,usa,testoManca){
+function preparaSensori(pre,usa,testoManca,tipi=['deviceorientation','deviceorientationabsolute'],Classe=window.DeviceOrientationEvent){
+  const chiede=typeof Classe?.requestPermission==='function';
   const b=$(pre+'-a'),m=$(pre+'-m'),cerca='Cerco i sensori…';
   const via=()=>{
-    b.hidden=!chiedePermesso()||!!concesso[pre];m.textContent=b.hidden?cerca:'';
-    accendiSensori(e=>{const ok=usa(e);if(ok){b.hidden=true;if(m.textContent===cerca)m.textContent=''}return ok},()=>{if(b.hidden)m.textContent=testoManca});
+    b.hidden=!chiede||!!concesso[pre];m.textContent=b.hidden?cerca:'';
+    accendiSensori(tipi,e=>{const ok=usa(e);if(ok){b.hidden=true;if(m.textContent===cerca)m.textContent=''}return ok},()=>{if(b.hidden)m.textContent=testoManca});
   };
   b.onclick=async()=>{
-    let r;try{r=await DeviceOrientationEvent.requestPermission(pre==='bu')}catch{r='denied'}
+    let r;try{r=await Classe.requestPermission(pre==='bu')}catch{r='denied'}
     if(r==='granted'){concesso[pre]=true;if('v-'+vista===b.closest('section').id&&!b.hidden)via()}
     else m.textContent='Non ho avuto accesso ai sensori. Dal telefono, chiudi del tutto la scheda, riaprila e premi Consenti quando te lo chiede. I computer di solito questi sensori non li hanno.';
   };
@@ -251,17 +253,5 @@ addEventListener('keydown',e=>{
 });
 mostraBpm(ricorda('bpm')||90);mostraMisura();
 
-/* pagine */
-function mostra(){
-  const h=location.hash.slice(1);vista=VISTE.includes(h)?h:'menu';
-  spegniSensori();fermaGps();fermaMetronomo();sveglio(false);
-  document.body.dataset.v=vista;
-  for(const v of VISTE)$('v-'+v).hidden=v!==vista;
-  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+vista?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  document.title=(vista==='menu'?'Strumenti':vista[0].toUpperCase()+vista.slice(1))+' di Spidar';
-  if(vista==='bussola')apriBussola();
-  if(vista==='livella')apriLivella();
-  if(vista==='altimetro')apriAltimetro();
-  scrollTo(0,0);
-}
-addEventListener('hashchange',mostra);mostra();
+APRI.bussola=apriBussola;APRI.livella=apriLivella;APRI.altimetro=apriAltimetro;
+CHIUDI.push(spegniSensori,fermaGps,fermaMetronomo);

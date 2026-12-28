@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Strumenti di Spidar</title>
-<meta name="description" content="Quattro strumenti da usare nel browser del telefono: bussola, livella, altimetro e metronomo, ognuno con la sua storia e le istruzioni per usarlo.">
+<meta name="description" content="Dodici strumenti da usare nel browser: bussola, livella, altimetro, metronomo, accordatore, diapason, fonometro, sismografo, regolo calcolatore, meridiana, tempi di cammino e macchina cifrante. Ognuno con la sua storia e le istruzioni.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc933'/%3E%3Ctext x='16' y='25' text-anchor='middle' font-family='Georgia,serif' font-weight='900' font-size='26' fill='%231a1240'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@700;900&family=Manrope:wght@500;700;800&display=swap">
@@ -15,7 +15,12 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:500 17p
 body[data-v=bussola]{--bg:var(--viola);--fg:#fff;--riga:var(--sole)}
 body[data-v=livella]{--bg:var(--verde);--fg:#fff;--riga:var(--sole)}
 body[data-v=altimetro]{--bg:var(--cielo)}
-body[data-v=metronomo]{--bg:var(--rosa)}
+body[data-v=metronomo],body[data-v=fonometro]{--bg:var(--rosa)}
+body[data-v=accordatore],body[data-v=meridiana]{--bg:var(--sole)}
+body[data-v=diapason],body[data-v=cifra]{--bg:var(--ink);--fg:#fff;--riga:var(--sole)}
+body[data-v=sismografo]{--bg:var(--viola);--fg:#fff;--riga:var(--sole)}
+body[data-v=regolo]{--bg:var(--cielo)}
+body[data-v=cammino]{--bg:var(--verde);--fg:#fff;--riga:var(--sole)}
 h1,h2,h3{font-family:Besley,Georgia,serif;font-weight:900;margin:0;line-height:1.05}
 a{color:inherit;text-underline-offset:4px}
 button,input,select{font:700 16px/1.2 Manrope,system-ui,sans-serif;color:var(--ink)}
@@ -30,9 +35,10 @@ main{max-width:1200px;margin:auto;padding:8px 16px 64px}
 #v-menu>p{font-size:20px;font-weight:700;margin:8px 0 28px}
 #porte{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 #porte a{border-radius:24px;padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .15s;background:var(--viola);color:#fff}
-#porte a:nth-child(2){background:var(--verde)}
-#porte a:nth-child(3){background:var(--cielo);color:var(--ink)}
-#porte a:nth-child(4){background:var(--rosa);color:var(--ink)}
+#porte .verde{background:var(--verde)}#porte .ink{background:var(--ink)}
+#porte .cielo{background:var(--cielo);color:var(--ink)}
+#porte .rosa{background:var(--rosa);color:var(--ink)}
+#porte .sole{background:var(--sole);color:var(--ink)}
 #porte a:hover{transform:translateY(-6px)}
 #porte svg{width:100%;height:auto;margin-bottom:12px}
 #porte h2{font-size:26px}
@@ -52,7 +58,7 @@ main{max-width:1200px;margin:auto;padding:8px 16px 64px}
 .quadro .tasti{justify-content:center}
 .tasti button,.campi button{background:#fff;border:0;border-radius:14px;padding:12px 18px;min-height:48px}
 .tasti button.si{background:var(--ink);color:#fff}
-body[data-v=bussola] .tasti button.si,body[data-v=livella] .tasti button.si{background:var(--sole);color:var(--ink)}
+body:is([data-v=bussola],[data-v=livella],[data-v=diapason],[data-v=sismografo],[data-v=cifra]) .tasti button.si{background:var(--sole);color:var(--ink)}
 .uso h2{font-size:30px}
 .uso ol{padding-left:1.3em;margin:14px 0}
 .uso li{margin:8px 0;padding-left:4px}
@@ -79,22 +85,56 @@ body[data-v=bussola] .tasti button.si,body[data-v=livella] .tasti button.si{back
 #mt-b li.ora{background:var(--ink)}
 .quadro .tasti label{display:flex;align-items:center;gap:8px;font-weight:700}
 select{min-height:48px;border:0;border-radius:14px;background:#fff;padding:0 14px}
+/* altri strumenti */
+.tasti button[aria-pressed=true]{background:var(--ink);color:#fff}
+body:is([data-v=diapason],[data-v=cifra]) .tasti button[aria-pressed=true]{background:var(--sole);color:var(--ink)}
+.dati{display:grid;gap:0;margin:16px auto 0;max-width:460px}
+.dati div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:2px solid var(--riga)}
+.dati dt{font-weight:500}.dati dd{margin:0;font-weight:800;text-align:right}
+.largo{grid-column:1/-1}.largo~.uso{grid-column:1/-1;max-width:760px}
+#si-c{display:block;width:100%;height:min(420px,56vh);border-radius:20px;background:#fff}
+#re-s{max-width:none;user-select:none;-webkit-user-select:none}
+#re-slitta,#re-curs{cursor:grab;touch-action:none}
+#re-s :focus-visible{outline-offset:-3px;outline-color:var(--viola)}
+.penne{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;font-size:15px;font-weight:700;margin:10px 0 0;padding:0;list-style:none}
+.penne i{display:inline-block;width:22px;height:5px;border-radius:3px;vertical-align:middle;margin-right:7px;outline:1px solid #fff}
+.modulo{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left;max-width:520px;margin:0 auto}
+.modulo label,.messaggio label{font-weight:700;font-size:15px;display:grid;gap:4px;align-content:end}
+.modulo input,.modulo select,.quadro .cerca input{width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-size:18px}
+.modulo button{grid-column:1/-1;background:var(--sole);border:0;border-radius:14px;min-height:50px}
+.cerca{display:flex;gap:10px;align-items:end;justify-content:center;max-width:340px;margin:18px auto 0;text-align:left}
+.cerca label{font-weight:700;font-size:15px;display:grid;gap:4px;flex:1}
+.cerca button{background:#fff;border:0;border-radius:14px;padding:12px 18px;min-height:48px}
+input[type=range]{display:block;width:100%;height:44px;accent-color:var(--riga)}
+.messaggio textarea{width:100%;min-height:120px;border:0;border-radius:14px;padding:14px;font:700 18px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:#fff;resize:vertical}
+.messaggio output{display:block;min-height:88px;margin-top:6px;border-radius:14px;padding:14px;font-weight:700;font-size:18px;background:var(--sole);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.messaggio h2{font-size:22px;margin-top:18px}
+.vibra .r{animation:vibra .09s linear infinite alternate}
+@keyframes vibra{from{transform:translateX(-2.5px)}to{transform:translateX(2.5px)}}
 @media(max-width:1000px){#porte{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.strum,.storia{grid-template-columns:minmax(0,1fr)}.strum{gap:20px}.quadro svg{max-width:min(380px,52vh)}}
 @media(max-width:600px){#porte{grid-template-columns:minmax(0,1fr)}#porte a{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:18px;align-content:center}#porte svg{grid-row:1/4;margin:0;align-self:center}#porte b{padding-top:6px}nav a:nth-child(n+3){display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body data-v="menu">
-<nav aria-label="Pagine"><a href="https://spidermarblog.wordpress.com/">Torna a Spidar</a><a href="#menu">Tutti gli strumenti</a><a href="#bussola">Bussola</a><a href="#livella">Livella</a><a href="#altimetro">Altimetro</a><a href="#metronomo">Metronomo</a></nav>
+<nav aria-label="Pagine"><a href="https://spidermarblog.wordpress.com/">Torna a Spidar</a><a href="#menu">Tutti gli strumenti</a><a href="#bussola">Bussola</a><a href="#livella">Livella</a><a href="#altimetro">Altimetro</a><a href="#metronomo">Metronomo</a><a href="#accordatore">Accordatore</a><a href="#diapason">Diapason</a><a href="#fonometro">Fonometro</a><a href="#sismografo">Sismografo</a><a href="#regolo">Regolo</a><a href="#meridiana">Meridiana</a><a href="#cammino">Cammino</a><a href="#cifra">Macchina cifrante</a></nav>
 <main>
 <section id="v-menu">
-<h1>Strumenti</h1><p>Per orientarsi, mettere in piano, salire e andare a tempo.</p>
+<h1>Strumenti</h1><p>Dodici arnesi di musica, scienza e viaggio, ognuno con la sua storia.</p>
 <div id="porte">
 <a href="#bussola"><svg id="i-bussola" viewBox="0 0 240 190" aria-hidden="true"><circle cx="120" cy="95" r="84" fill="#fff"/><circle cx="120" cy="95" r="84" fill="none" stroke="#ffc933" stroke-width="12"/><g fill="#1a1240"><circle cx="120" cy="30" r="5"/><circle cx="120" cy="160" r="5"/><circle cx="55" cy="95" r="5"/><circle cx="185" cy="95" r="5"/></g><g transform="rotate(35 120 95)"><path d="M120 34l17 61h-34z" fill="#ff8cc0"/><path d="M120 156l17-61h-34z" fill="#5a2be0"/></g><circle cx="120" cy="95" r="8" fill="#1a1240"/></svg><h2>Bussola</h2><p>Trova il nord e il vento della tua direzione.</p><b>Apri la bussola</b></a>
-<a href="#livella"><svg id="i-livella" viewBox="0 0 240 190" aria-hidden="true"><rect x="12" y="50" width="216" height="90" rx="14" fill="#ffc933"/><rect x="52" y="70" width="136" height="50" rx="25" fill="#c9ee4b"/><ellipse cx="126" cy="91" rx="25" ry="16" fill="#fff"/><path d="M92 70v50M148 70v50" stroke="#1a1240" stroke-width="5"/><circle cx="32" cy="95" r="7" fill="#1a1240"/><circle cx="208" cy="95" r="7" fill="#1a1240"/></svg><h2>Livella</h2><p>Controlla se un piano o una mensola sono dritti.</p><b>Apri la livella</b></a>
-<a href="#altimetro"><svg id="i-altimetro" viewBox="0 0 240 190" aria-hidden="true"><path d="M8 182L84 44l34 58 28-42 86 122z" fill="#5a2be0"/><path d="M84 44l22 38-14 9-10-9-12 11-9-7zM146 60l19 27-11 8-9-8-11 5-5-6z" fill="#fff"/><path d="M84 44V10" stroke="#1a1240" stroke-width="5" stroke-linecap="round"/><path d="M84 10l36 11-36 11z" fill="#ff8a3d"/></svg><h2>Altimetro</h2><p>A che quota sei, dal GPS o dalla pressione.</p><b>Apri l'altimetro</b></a>
-<a href="#metronomo"><svg id="i-metronomo" viewBox="0 0 240 190" aria-hidden="true"><path d="M92 10h56l36 172H56z" fill="#5a2be0"/><path d="M99 34h42l19 98H80z" fill="#ffc933"/><path d="M120 146L158 26" stroke="#1a1240" stroke-width="6" stroke-linecap="round"/><path d="M134 58l25 8-7 23-25-8z" fill="#fff" stroke="#1a1240" stroke-width="4" stroke-linejoin="round"/><circle cx="120" cy="146" r="9" fill="#fff"/></svg><h2>Metronomo</h2><p>Tieni il tempo da 30 a 240 battiti al minuto.</p><b>Apri il metronomo</b></a>
+<a class="verde" href="#livella"><svg id="i-livella" viewBox="0 0 240 190" aria-hidden="true"><rect x="12" y="50" width="216" height="90" rx="14" fill="#ffc933"/><rect x="52" y="70" width="136" height="50" rx="25" fill="#c9ee4b"/><ellipse cx="126" cy="91" rx="25" ry="16" fill="#fff"/><path d="M92 70v50M148 70v50" stroke="#1a1240" stroke-width="5"/><circle cx="32" cy="95" r="7" fill="#1a1240"/><circle cx="208" cy="95" r="7" fill="#1a1240"/></svg><h2>Livella</h2><p>Controlla se un piano o una mensola sono dritti.</p><b>Apri la livella</b></a>
+<a class="cielo" href="#altimetro"><svg id="i-altimetro" viewBox="0 0 240 190" aria-hidden="true"><path d="M8 182L84 44l34 58 28-42 86 122z" fill="#5a2be0"/><path d="M84 44l22 38-14 9-10-9-12 11-9-7zM146 60l19 27-11 8-9-8-11 5-5-6z" fill="#fff"/><path d="M84 44V10" stroke="#1a1240" stroke-width="5" stroke-linecap="round"/><path d="M84 10l36 11-36 11z" fill="#ff8a3d"/></svg><h2>Altimetro</h2><p>A che quota sei, dal GPS o dalla pressione.</p><b>Apri l'altimetro</b></a>
+<a class="rosa" href="#metronomo"><svg id="i-metronomo" viewBox="0 0 240 190" aria-hidden="true"><path d="M92 10h56l36 172H56z" fill="#5a2be0"/><path d="M99 34h42l19 98H80z" fill="#ffc933"/><path d="M120 146L158 26" stroke="#1a1240" stroke-width="6" stroke-linecap="round"/><path d="M134 58l25 8-7 23-25-8z" fill="#fff" stroke="#1a1240" stroke-width="4" stroke-linejoin="round"/><circle cx="120" cy="146" r="9" fill="#fff"/></svg><h2>Metronomo</h2><p>Tieni il tempo da 30 a 240 battiti al minuto.</p><b>Apri il metronomo</b></a>
+<a class="sole" href="#accordatore"><svg id="i-accordatore" viewBox="0 0 240 190" aria-hidden="true"><path d="M18 150A102 102 0 0 1 222 150z" fill="#fff"/><g stroke="#1a1240" stroke-width="6" stroke-linecap="round"><path d="M120 62v16M58 88l11 11M182 88l-11 11M34 142h14M206 142h-14"/></g><path d="M120 150L152 80" stroke="#c2185b" stroke-width="8" stroke-linecap="round"/><circle cx="120" cy="150" r="13" fill="#1a1240"/><path d="M196 18v34" stroke="#5a2be0" stroke-width="6"/><ellipse cx="186" cy="54" rx="13" ry="10" fill="#5a2be0"/></svg><h2>Accordatore</h2><p>Ascolta una nota e dice se è intonata.</p><b>Apri l'accordatore</b></a>
+<a class="ink" href="#diapason"><svg id="i-diapason" viewBox="0 0 240 190" aria-hidden="true"><path d="M92 14v66a28 28 0 0 0 56 0V14" fill="none" stroke="#ffc933" stroke-width="17" stroke-linecap="round"/><path d="M120 110v62" stroke="#ffc933" stroke-width="17" stroke-linecap="round"/><g fill="none" stroke="#ff8cc0" stroke-width="7" stroke-linecap="round"><path d="M62 24q-14 28 0 56M36 14q-22 38 0 76M178 24q14 28 0 56M204 14q22 38 0 76"/></g></svg><h2>Diapason</h2><p>Suona il La a 440 Hz, o la nota che vuoi.</p><b>Apri il diapason</b></a>
+<a class="rosa" href="#fonometro"><svg id="i-fonometro" viewBox="0 0 240 190" aria-hidden="true"><g fill="#5a2be0"><rect x="22" y="78" width="22" height="34" rx="11"/><rect x="56" y="50" width="22" height="90" rx="11"/><rect x="158" y="44" width="22" height="102" rx="11"/><rect x="192" y="74" width="22" height="42" rx="11"/></g><rect x="90" y="14" width="22" height="162" rx="11" fill="#1a1240"/><rect x="124" y="30" width="22" height="130" rx="11" fill="#fff"/></svg><h2>Fonometro</h2><p>Stima quanto è rumoroso un posto.</p><b>Apri il fonometro</b></a>
+<a class="" href="#sismografo"><svg id="i-sismografo" viewBox="0 0 240 190" aria-hidden="true"><rect x="14" y="26" width="212" height="138" rx="16" fill="#fff"/><path d="M14 95h52l10-16 12 34 12-74 15 112 14-82 12 46 10-20h75" fill="none" stroke="#c2185b" stroke-width="7" stroke-linejoin="round"/></svg><h2>Sismografo</h2><p>Disegna le vibrazioni di un tavolo.</p><b>Apri il sismografo</b></a>
+<a class="cielo" href="#regolo"><svg id="i-regolo" viewBox="0 0 240 190" aria-hidden="true"><rect x="10" y="44" width="220" height="102" rx="12" fill="#ffc933"/><rect x="34" y="74" width="206" height="42" fill="#fff" stroke="#1a1240" stroke-width="4"/><path d="M24 56v14M50 56v14M72 56v14M92 56v14M110 56v14M126 56v14M140 56v14M153 56v14M165 56v14M24 134v-14M50 134v-14M72 134v-14M92 134v-14M110 134v-14M126 134v-14M52 78v14M84 78v14M110 78v14M132 78v14M152 78v14M169 78v14M184 78v14M197 78v14M209 78v14" stroke="#1a1240" stroke-width="4"/><rect x="118" y="30" width="38" height="130" rx="8" fill="#ff8cc0" fill-opacity=".55" stroke="#1a1240" stroke-width="4"/><path d="M137 32v126" stroke="#c2185b" stroke-width="4"/></svg><h2>Regolo</h2><p>Moltiplica e divide facendo scorrere due scale.</p><b>Apri il regolo</b></a>
+<a class="sole" href="#meridiana"><svg id="i-meridiana" viewBox="0 0 240 190" aria-hidden="true"><circle cx="196" cy="38" r="24" fill="#ff8a3d"/><ellipse cx="112" cy="126" rx="100" ry="50" fill="#fff"/><g stroke="#1a1240" stroke-width="5" stroke-linecap="round"><path d="M30 126h16M194 126h-16M54 92l12 8M170 92l-12 8M112 80v12"/></g><path d="M112 126L50 150 104 134z" fill="#1a1240"/><path d="M112 128L112 50 152 132z" fill="#5a2be0"/></svg><h2>Meridiana</h2><p>L'ora del sole, l'alba e il tramonto.</p><b>Apri la meridiana</b></a>
+<a class="verde" href="#cammino"><svg id="i-cammino" viewBox="0 0 240 190" aria-hidden="true"><path d="M20 168C74 168 66 126 112 122S146 78 190 72" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 20"/><path d="M198 66C162 38 168 12 198 10s36 28 0 56z" fill="#ff8a3d"/><circle cx="198" cy="32" r="8" fill="#fff"/><g fill="#ffc933" transform="translate(70 62)"><path d="M0 34C-30 10-34-20-30-30-14-46 14-46 30-30 34-20 30 10 0 34z"/><path d="M0 30L-17-34M0 30V-40M0 30L17-34" stroke="#0b7a75" stroke-width="4"/></g></svg><h2>Tempi di cammino</h2><p>Ore ed energia per la tua tappa.</p><b>Calcola la tappa</b></a>
+<a class="ink" href="#cifra"><svg id="i-cifra" viewBox="0 0 240 190" aria-hidden="true"><circle cx="120" cy="95" r="84" fill="#ffc933"/><circle cx="120" cy="95" r="54" fill="#fff"/><g font-family="Besley,Georgia,serif" font-weight="900" text-anchor="middle" fill="#1a1240"><text x="120" y="35" font-size="25">A</text><text x="189" y="104" font-size="25">B</text><text x="120" y="173" font-size="25">C</text><text x="51" y="104" font-size="25">Z</text><g fill="#5a2be0" font-size="22"><text x="120" y="68">D</text><text x="157" y="103">E</text><text x="120" y="138">F</text><text x="83" y="103">C</text></g></g></svg><h2>Macchina cifrante</h2><p>Scrive messaggi segreti come Giulio Cesare.</p><b>Apri la macchina</b></a>
 </div>
 </section>
 
@@ -213,7 +253,230 @@ select{min-height:48px;border:0;border-radius:14px;background:#fff;padding:0 14p
 <p class="fonti">Fonti: <a href="https://en.wikipedia.org/wiki/Metronome">Metronome</a> e <a href="https://en.wikipedia.org/wiki/Dietrich_Nikolaus_Winkel">Dietrich Nikolaus Winkel</a> su Wikipedia; <a href="https://www.classical-music.com/articles/who-invented-the-metronome">BBC Music Magazine</a>.</p>
 </div></article>
 </section>
+<section id="v-accordatore" class="strum" hidden>
+<h1>Accordatore</h1>
+<div class="quadro">
+<svg viewBox="-150 -145 300 160" aria-hidden="true"><g id="ac-q"></g><path id="ac-l" d="M-5 0L-2 -118H2L5 0z" fill="#c2185b"/><circle r="10" fill="#1a1240"/></svg>
+<p class="lett" id="ac-g"></p><p class="sotto" id="ac-d"></p>
+<p class="msg" id="ac-m" role="status"></p>
+<div class="tasti"><button class="si" id="ac-a">Attiva il microfono</button></div>
+<div class="cerca"><label>La di riferimento, in Hz<input id="ac-r" inputmode="decimal" autocomplete="off" value="440"></label></div>
+</div>
+<div class="uso"><h2>Come si usa</h2>
+<ol>
+<li>Mettiti in un posto silenzioso, premi <b>Attiva il microfono</b> e consenti l'accesso.</li>
+<li>Suona una nota alla volta, vicino al telefono, e lasciala durare.</li>
+<li>Leggi il nome della nota. Se la lancetta sta a sinistra la nota è calante, a destra è crescente.</li>
+<li>Gira la chiave poco alla volta, finché la lancetta diventa verde e leggi <b>Intonata</b>.</li>
+</ol>
+<p>Per la chitarra, dalla corda più grossa: Mi 82,4 Hz, La 110, Re 146,8, Sol 196, Si 246,9, Mi 329,6. Parti sempre da sotto e sali: la corda tiene meglio.</p>
+<p>Un centesimo è un centesimo di semitono. Fino a tre centesimi di scarto l'accordatore ti dà la nota per buona. Il suono viene analizzato sul tuo dispositivo e non viene né registrato né inviato.</p>
+</div>
+<article class="storia"><h2>La storia dell'accordatore</h2><div>
+<p>Per secoli si è accordato a orecchio, confrontando due suoni: un diapason, un flauto, un altro strumento. Quando due note sono quasi uguali si sente un battimento, un'onda lenta che sparisce quando coincidono.</p>
+<p>Nella prima metà dell'Ottocento il tedesco Johann Scheibler usò una serie di diapason, il tonometro, per misurare le frequenze. Nel 1834, sulla base dei suoi studi, una conferenza di scienziati a Stoccarda raccomandò il La a 440 Hz.</p>
+<p>La macchina che mostra l'intonazione agli occhi arriva nel 1936, con lo stroboscopio cromatico della Conn, americana, poi chiamato Stroboconn. Dodici dischi giravano davanti a lampade che lampeggiavano al ritmo della nota: se il disegno sembrava fermo, la nota era giusta. Pesava una trentina di chili.</p>
+<p>Poi l'accordatore si è rimpicciolito: prima una scatoletta con la lancetta, poi una pinza da attaccare alla paletta della chitarra, e dai primi anni Dieci del Duemila un'app. Questo misura quanto tempo passa tra un'onda e la successiva, e da lì ricava la nota.</p>
+<p class="fonti">Fonti: <a href="https://en.wikipedia.org/wiki/Electronic_tuner">Electronic tuner</a> e <a href="https://en.wikipedia.org/wiki/Concert_pitch">Concert pitch</a> su Wikipedia.</p>
+</div></article>
+</section>
+
+<section id="v-diapason" class="strum" hidden>
+<h1>Diapason</h1>
+<div class="quadro">
+<svg viewBox="-150 -10 300 270" aria-hidden="true"><g id="di-f"><path class="r" d="M-36 14v96a36 36 0 0 0 72 0V14" fill="none" stroke="#ffc933" stroke-width="22" stroke-linecap="round"/><path d="M0 150v86" stroke="#ffc933" stroke-width="22" stroke-linecap="round"/><circle cy="242" r="16" fill="#ffc933"/></g><g fill="none" stroke="#ff8cc0" stroke-width="7" stroke-linecap="round"><path d="M-76 26q-18 38 0 76M-106 12q-30 52 0 104M76 26q18 38 0 76M106 12q30 52 0 104"/></g></svg>
+<p class="lett" id="di-g"></p>
+<p class="msg" id="di-m" role="status"></p>
+<div class="tasti"><button class="si" id="di-a">Suona</button></div>
+<div class="tasti" id="di-s"><button data-h="440">440 moderno</button><button data-h="442">442 orchestra</button><button data-h="435">435 francese</button><button data-h="432">432 Verdi</button><button data-h="415">415 barocco</button></div>
+<form class="cerca" id="di-fo"><label>Un'altra frequenza, in Hz<input id="di-h" inputmode="decimal" autocomplete="off"></label><button>Imposta</button></form>
+</div>
+<div class="uso"><h2>Come si usa</h2>
+<ol>
+<li>Abbassa un po' il volume e premi <b>Suona</b>: senti un La continuo.</li>
+<li>Scegli il La che ti serve. Oggi quasi tutti usano 440 Hz.</li>
+<li>Suona il La del tuo strumento insieme al diapason. Se senti il suono che ondeggia, non sei ancora intonato.</li>
+<li>Accorda finché l'ondeggiare rallenta e sparisce.</li>
+</ol>
+<p>Puoi anche scrivere una frequenza qualsiasi tra 100 e 2000 Hz. Se non senti nulla, controlla che il telefono non sia in modalità silenziosa.</p>
+</div>
+<article class="storia"><h2>La storia del diapason</h2><div>
+<p>Il diapason a forchetta nasce nel 1711 dalle mani di un musicista: John Shore, trombettista e liutista alla corte inglese. Due rebbi e un manico d'acciaio: colpiti, danno sempre la stessa nota, che dipende dalla loro lunghezza e dalla loro massa.</p>
+<p>Restava da decidere quale nota. Ogni città aveva il suo La. La Francia lo fissò per legge nel 1859, a 435 Hz. Nel 1884 Giuseppe Verdi scrisse al ministero dell'Istruzione per chiedere che l'Italia adottasse un La un po' più basso, a 432 Hz. L'anno dopo una conferenza a Vienna scelse per molti Paesi, Italia compresa, quello francese.</p>
+<p>I 440 Hz arrivano da una conferenza internazionale, a Londra, nel 1939, e diventano uno standard mondiale nel 1955. La storia che li abbiano imposti i nazisti è una bufala.</p>
+<p>Il diapason non è rimasto solo nella musica. I medici lo usano per provare l'udito, e in quasi ogni orologio al quarzo ce n'è uno minuscolo, un cristallo a forma di forchetta che vibra 32.768 volte al secondo.</p>
+<p class="fonti">Fonti: <a href="https://en.wikipedia.org/wiki/Tuning_fork">Tuning fork</a> e <a href="https://en.wikipedia.org/wiki/Concert_pitch">Concert pitch</a> su Wikipedia; <a href="https://www.focus.it/cultura/curiosita/dare-il-la-verdi-bufala-complotto-nazista">Focus</a>, per Verdi e per la bufala.</p>
+</div></article>
+</section>
+
+<section id="v-fonometro" class="strum" hidden>
+<h1>Fonometro</h1>
+<div class="quadro">
+<svg viewBox="-160 -150 320 235" aria-hidden="true"><g id="fo-q"></g><path id="fo-l" d="M-5 0L-2 -118H2L5 0z" fill="#ffc933" transform="rotate(-90)"/><circle r="11" fill="#ffc933"/><rect x="-160" y="6" width="320" height="60" rx="10" fill="#fff"/><polyline id="fo-c" fill="none" stroke="#5a2be0" stroke-width="2.5"/></svg>
+<p class="lett" id="fo-g"></p><p class="sotto" id="fo-d"></p>
+<p class="msg" id="fo-m" role="status"></p>
+<p class="sotto" id="fo-v"></p>
+<div class="tasti"><button class="si" id="fo-a">Attiva il microfono</button></div>
+</div>
+<div class="uso"><h2>Come si usa</h2>
+<ol>
+<li>Premi <b>Attiva il microfono</b> e consenti l'accesso.</li>
+<li>Tieni il telefono in mano con il microfono libero, senza soffiarci sopra.</li>
+<li>Leggi i decibel sulla lancetta. Sotto trovi un paragone e, nella striscia bianca, gli ultimi secondi.</li>
+<li>Lascialo acceso un po' e guarda il valore <b>medio</b>: racconta un ambiente meglio di un singolo picco.</li>
+</ol>
+<p>È una stima. Ogni telefono ha un microfono diverso e può sbagliare di molto, quindi non vale per una protesta con i vicini o per la sicurezza sul lavoro. Il suono viene analizzato sul tuo dispositivo e non viene né registrato né inviato.</p>
+<div class="campi"><h3>Taratura</h3><p>Se hai un fonometro vero o ne conosci uno affidabile, mettili vicini e sposta il cursore finché i due numeri coincidono.</p><label>Correzione: <b id="fo-tv"></b><input type="range" id="fo-t" min="-30" max="30" value="0"></label></div></div>
+<article class="storia"><h2>La storia del fonometro</h2><div>
+<p>Per misurare il rumore serviva prima un'unità di misura. La inventarono i telefonici: ai Bell Laboratories dovevano dire quanto segnale si perdeva lungo i cavi. Nel 1928 le diedero il nome di decibel, un decimo di bel, in onore di Alexander Graham Bell.</p>
+<p>L'anno dopo New York, che contava quasi sette milioni di abitanti, creò una commissione contro il rumore. Un camion attrezzato percorse centinaia di miglia da un quartiere all'altro, misurando il traffico e la metropolitana agli incroci. Raccolse molti dati e ottenne pochi risultati.</p>
+<p>Il primo fonometro a transistor da tenere in mano è del 1960, della danese Brüel &amp; Kjær. Da allora gli strumenti seri rispettano una norma internazionale e applicano la «curva A»: danno meno peso ai suoni molto gravi e molto acuti, perché anche il nostro orecchio li sente meno. Lo fa anche questa pagina.</p>
+<p>I decibel ingannano perché non si sommano come i metri: dieci in più vogliono dire dieci volte l'energia sonora. A 95 dB, una motocicletta, l'udito può soffrire in meno di un'ora.</p>
+<p class="fonti">Fonti: <a href="https://en.wikipedia.org/wiki/Decibel">Decibel</a> e <a href="https://en.wikipedia.org/wiki/Sound_level_meter">Sound level meter</a> su Wikipedia; <a href="https://www.npr.org/sections/thetwo-way/2013/10/22/239870539/the-sounds-of-new-york-city-circa-1920">NPR</a>, per New York; <a href="https://www.mvcommission.org/sites/default/files/docs/CDC%20guidance%20on%20loud%20noises%202022.pdf">CDC</a>, per i livelli di rumore.</p>
+</div></article>
+</section>
+
+<section id="v-sismografo" class="strum" hidden>
+<h1>Sismografo</h1>
+<div class="quadro">
+<canvas id="si-c" role="img" aria-label="Tracciato delle vibrazioni"></canvas>
+<ul class="penne"><li><i style="background:#5a2be0"></i>destra e sinistra</li><li><i style="background:#c2185b"></i>avanti e indietro</li><li><i style="background:#0b7a75"></i>su e giù</li></ul>
+<p class="lett" id="si-g"></p><p class="sotto" id="si-d"></p>
+<p class="msg" id="si-m" role="status"></p>
+<div class="tasti"><button class="si" id="si-a" hidden>Attiva il sismografo</button><button id="si-f">Ferma</button><button id="si-z">Azzera</button><label>Sensibilità <select id="si-s"><option value="0.15">Alta</option><option value="0.5" selected>Media</option><option value="3">Bassa</option></select></label></div>
+</div>
+<div class="uso"><h2>Come si usa</h2>
+<ol>
+<li>Appoggia il telefono su un tavolo, con lo schermo in alto, e aspetta che le tre linee si calmino.</li>
+<li>Batti un colpo sul tavolo, cammina vicino, fai partire la lavatrice: ogni vibrazione muove le linee.</li>
+<li>Se le linee sono piatte scegli la sensibilità <b>Alta</b>, se escono dai bordi la <b>Bassa</b>.</li>
+<li>Premi <b>Ferma</b> per guardare il tracciato con calma, <b>Azzera</b> per ricominciare.</li>
+</ol>
+<p>Il numero grande è l'accelerazione del momento. Per confronto, la gravità vale 9,8 m/s².</p>
+<p>È un gioco di fisica, non un sistema di allarme: un telefono non distingue un terremoto lontano da un camion che passa. Per i terremoti veri guarda il sito dell'<a href="https://terremoti.ingv.it/">INGV</a>.</p>
+</div>
+<article class="storia"><h2>La storia del sismografo</h2><div>
+<p>Il primo strumento per i terremoti ha quasi duemila anni. Nel 132 d.C. il cinese Zhang Heng costruì un grande vaso di bronzo circondato da teste di drago. Quando la terra tremava, un drago lasciava cadere una palla nella bocca di un rospo.</p>
+<p>Diceva che c'era stata una scossa, ma non la disegnava. Qui entra in scena l'Italia. Nel 1856 Luigi Palmieri, che dirigeva l'Osservatorio Vesuviano, ideò un apparecchio in cui i pendoli, muovendosi, chiudevano un circuito elettrico e fermavano un orologio: così si sapeva l'ora della scossa. Intorno al 1875 Filippo Cecchi costruì il primo sismografo capace di tracciarla nel tempo, anche se era poco sensibile.</p>
+<p>La svolta arrivò nel 1880 in Giappone, dove tre scienziati britannici, John Milne, James Ewing e Thomas Gray, misero a punto un pendolo orizzontale. Nel 1935 Charles Richter partì proprio dall'ampiezza dei tracciati per definire la sua scala: ogni grado in più vuol dire onde dieci volte più ampie.</p>
+<p>Il principio è sempre lo stesso: una massa che resta ferma mentre tutto intorno si muove. Nel tuo telefono è un minuscolo pezzetto di silicio.</p>
+<p class="fonti">Fonti: <a href="https://en.wikipedia.org/wiki/Seismometer">Seismometer</a> e <a href="https://en.wikipedia.org/wiki/Seismic_magnitude_scales">Seismic magnitude scales</a> su Wikipedia; <a href="https://catalogue.museogalileo.it/biography/LuigiPalmieri.html">Museo Galileo</a>, per Palmieri.</p>
+</div></article>
+</section>
+
+<section id="v-regolo" class="strum" hidden>
+<h1>Regolo calcolatore</h1>
+<div class="quadro largo">
+<svg id="re-s" role="group" aria-label="Regolo calcolatore"><g id="re-corpo"></g><g id="re-slitta" role="slider" tabindex="0" aria-label="Slitta con la scala C" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"></g><g id="re-curs" role="slider" tabindex="0" aria-label="Cursore" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"></g></svg>
+<p class="lett" id="re-g"></p><p class="sotto" id="re-d"></p>
+<p class="msg" id="re-m" role="status"></p>
+<div class="tasti" id="re-e"><button data-s="2" data-c="6" data-t="2 × 3: metto l'1 di C sul 2 di D, cerco il 3 su C e sotto leggo 6.">2 × 3</button><button data-s="0.3" data-c="1.2" data-t="3 × 4: il 4 uscirebbe dal regolo, quindi uso il 10 di C sul 3 di D. Sotto il 4 leggo 1,2, che vuol dire 12.">3 × 4</button><button data-s="2.75" data-c="5.5" data-t="5,5 ÷ 2: metto il 2 di C sopra il 5,5 di D e leggo 2,75 sotto l'1 di C.">5,5 ÷ 2</button><button data-s="1" data-c="3" data-t="3 al quadrato: metto il cursore sul 3 di D e in alto, sulla scala A, leggo 9.">3²</button></div>
+</div>
+<div class="uso"><h2>Come si usa</h2>
+<ol>
+<li>Trascina con il dito la <b>slitta</b> viola, che porta la scala C, e il <b>cursore</b> azzurro con la linea rossa. Al computer funzionano anche le frecce della tastiera.</li>
+<li><b>Per moltiplicare</b> porta l'1 di C sopra il primo numero, sulla scala D. Poi metti il cursore sul secondo numero, su C, e leggi il risultato su D.</li>
+<li><b>Per dividere</b> metti il divisore, su C, sopra il dividendo, su D. Il risultato è su D, sotto l'1 di C.</li>
+<li><b>Per i quadrati</b> metti il cursore sul numero in D e leggi in alto, sulla scala A. Al contrario trovi la radice.</li>
+</ol>
+<p>Il regolo ti dà le cifre ma non la virgola: 2 × 3 e 20 × 300 si fanno con lo stesso gesto. Se 6 vuol dire 6, 60 o 6000 lo decidi tu, facendo il conto a mente. Prova gli esempi con i pulsanti.</p>
+</div>
+<article class="storia"><h2>La storia del regolo calcolatore</h2><div>
+<p>Tutto parte da una scoperta dello scozzese John Napier, che nel 1614 pubblicò i logaritmi: un modo per trasformare le moltiplicazioni in somme. Se i numeri si segnano su una riga a distanze logaritmiche, per moltiplicarli basta mettere in fila due lunghezze.</p>
+<p>Nel 1620 l'inglese Edmund Gunter disegnò la scala, e la usava con un compasso. Verso il 1622 William Oughtred ne accostò due e le fece scorrere una sull'altra: era nato il regolo. Nel 1859 il francese Amédée Mannheim aggiunse il cursore e gli diede la forma che hai qui sopra.</p>
+<p>Per tre secoli e mezzo gli ingegneri hanno calcolato così ponti, motori e aerei, con due o tre cifre di precisione. Andò anche sulla Luna: con l'Apollo 11 Buzz Aldrin aveva con sé un regolo di alluminio della Pickett.</p>
+<p>La fine fu rapidissima. Nel 1972 la Hewlett-Packard mise in vendita la HP-35, la prima calcolatrice scientifica tascabile, a 395 dollari. Un paio d'anni dopo ce n'erano di molto più economiche, e i regoli finirono nei cassetti.</p>
+<p class="fonti">Fonti: <a href="https://en.wikipedia.org/wiki/Slide_rule">Slide rule</a> su Wikipedia.</p>
+</div></article>
+</section>
+
+<section id="v-meridiana" class="strum" hidden>
+<h1>Meridiana</h1>
+<div class="quadro">
+<svg viewBox="-160 -160 320 320" aria-hidden="true"><circle r="154" fill="#fff" stroke="#1a1240" stroke-width="5"/><g id="me-o"></g><path id="me-l" d="M-8 0L0 -112 8 0z" fill="#5a2be0"/><circle r="9" fill="#ff8a3d" stroke="#1a1240" stroke-width="3"/><text y="78" text-anchor="middle" font-family="Besley,Georgia,serif" font-size="17" font-weight="700" fill="#1a1240">Segno solo le ore serene</text></svg>
+<p class="lett" id="me-g"></p><p class="sotto" id="me-d"></p>
+<p class="msg" id="me-m" role="status"></p>
+<div class="tasti"><label>Luogo <select id="me-s"></select></label><button class="si" id="me-a">Usa la mia posizione</button></div>
+<dl class="dati" id="me-t"></dl>
+</div>
+<div class="uso"><h2>Come si usa</h2>
+<ol>
+<li>Scegli la città più vicina, oppure premi <b>Usa la mia posizione</b>.</li>
+<li>L'ombra viola cade sull'ora solare vera, quella che leggeresti su una meridiana in quel posto.</li>
+<li>Confrontala con l'orologio e guarda a che ora cade il <b>mezzogiorno solare</b>, quando il sole è più alto e indica il sud.</li>
+<li>Di notte l'ombra sparisce, come su una meridiana vera.</li>
+</ol>
+<p>L'ora del sole e quella dell'orologio non coincidono quasi mai, per tre motivi. L'orologio segue il fuso orario e non la tua città, d'estate c'è l'ora legale, e la Terra non gira intorno al Sole sempre alla stessa velocità.</p>
+<p>Alba e tramonto sono calcolati per un orizzonte piatto: se hai una montagna davanti il sole sparisce prima. La posizione resta sul tuo dispositivo.</p>
+</div>
+<article class="storia"><h2>La storia della meridiana</h2><div>
+<p>Le meridiane più antiche che conosciamo sono egizie, di circa 3500 anni fa. In Grecia le avrebbe introdotte Anassimandro, nel VI secolo a.C.</p>
+<p>I Romani ci arrivarono in un modo quasi comico. Durante la prima guerra punica il console Manio Valerio Messalla ne portò a Roma una presa a Catania e la fece montare su una colonna del Foro. Plinio il Vecchio racconta che le linee non corrispondevano alle ore, ma che i Romani le ubbidirono lo stesso per novantanove anni.</p>
+<p>Intorno al 10 a.C. Augusto fece le cose in grande: un obelisco egizio in Campo Marzio, la cui ombra cadeva su un enorme quadrante disegnato a terra.</p>
+<p>Le ore antiche si allungavano d'estate e si accorciavano d'inverno, perché dividevano in dodici parti il tempo di luce. Per avere ore tutte uguali bisogna inclinare lo stilo come l'asse della Terra. Una meridiana così è legata al nome di Ibn al-Shatir, astronomo di Damasco del Trecento. È il tipo che vedi qui.</p>
+<p class="fonti">Fonti: <a href="https://en.wikipedia.org/wiki/History_of_sundials">History of sundials</a> e <a href="https://en.wikipedia.org/wiki/Manius_Valerius_Maximus_Messalla">Messalla</a> su Wikipedia; <a href="https://archive.nyu.edu/bitstream/2451/69873/2/Jones%202020%20Greco-Roman%20Sundials%20Precision%20and%20Displacement.pdf">Jones, 2020</a>, per Plinio. Calcoli: <a href="https://aa.usno.navy.mil/faq/sun_approx">U.S. Naval Observatory</a>.</p>
+</div></article>
+</section>
+
+<section id="v-cammino" class="strum" hidden>
+<h1>Tempi di cammino</h1>
+<div class="quadro">
+<form class="modulo" id="ca-f"><label>Distanza, in km<input id="ca-km" inputmode="decimal" autocomplete="off" value="20"></label><label>Peso con lo zaino, in kg<input id="ca-kg" inputmode="decimal" autocomplete="off" value="75"></label><label>Salita, in metri<input id="ca-su" inputmode="numeric" autocomplete="off" value="300"></label><label>Discesa, in metri<input id="ca-giu" inputmode="numeric" autocomplete="off" value="300"></label><label>Passo<select id="ca-v"><option value="3.4">Tranquillo</option><option value="4" selected>Normale</option><option value="4.7">Veloce</option></select></label><label>Pause<select id="ca-p"><option value="0">Nessuna</option><option value="5">5 minuti ogni ora</option><option value="10" selected>10 minuti ogni ora</option><option value="15">15 minuti ogni ora</option></select></label><label>Partenza<input type="time" id="ca-o" value="07:00"></label><button>Calcola</button></form>
+<p class="lett" id="ca-g"></p><p class="sotto" id="ca-d"></p>
+<p class="msg" id="ca-m" role="status"></p>
+<dl class="dati" id="ca-t"></dl>
+</div>
+<div class="uso"><h2>Come si usa</h2>
+<ol>
+<li>Scrivi la distanza e il dislivello della tappa: li trovi sulla guida o sulla traccia GPS.</li>
+<li>Aggiungi il tuo peso con lo zaino, il passo e le pause che ti concedi.</li>
+<li>Leggi quanto dura la tappa, a che ora arrivi e quanta energia spendi.</li>
+</ol>
+<p>Al passo normale conto 15 minuti per ogni chilometro, 15 per ogni 100 metri di salita e 15 per ogni 200 di discesa. È la regola di swisstopo, l'ente che fa le carte della Svizzera, ed è volutamente prudente.</p>
+<p>L'energia è una stima, ricavata da misure in laboratorio su un tappeto inclinato: fango, vento, caldo e allenamento la cambiano. Non è un consiglio medico. Parti sempre con acqua e un margine di luce.</p>
+</div>
+<article class="storia"><h2>La storia dei tempi di cammino</h2><div>
+<p>Chiedersi quanto manca è vecchio come i pellegrini. Nel Codice Callistino, compilato verso la metà del XII secolo, c'è una guida per chi va a Santiago: dove fermarsi, quali reliquie visitare, da quali imbrogli stare alla larga. Divide la strada dai Pirenei a Santiago in tredici tappe. Per un paio avverte che si fanno a cavallo.</p>
+<p>Quella guida ha avuto anche una vita da romanzo: rubata dalla cattedrale nel luglio del 2011, fu ritrovata un anno dopo nel garage di un ex dipendente.</p>
+<p>La prima formula arriva dalla Scozia. Nel 1892 l'alpinista William Naismith, dopo una giornata in montagna, scrisse sulla rivista del suo club una regola semplice: un'ora ogni tre miglia, più mezz'ora ogni mille piedi di salita. Gli escursionisti britannici la usano ancora, con qualche correzione per la stanchezza e per le discese.</p>
+<p>Sulla fatica il lavoro più citato è in parte italiano. Nel 2002 Alberto Minetti e i suoi colleghi misurarono l'energia di chi cammina su pendenze molto diverse. Si spende meno in leggera discesa, attorno al 10%: oltre, le gambe devono frenare e il costo risale.</p>
+<p class="fonti">Fonti: <a href="https://en.wikipedia.org/wiki/Codex_Calixtinus">Codex Calixtinus</a> e <a href="https://en.wikipedia.org/wiki/Naismith%27s_rule">Naismith's rule</a> su Wikipedia; <a href="https://alumniacademy.yale.edu/sites/default/files/2020-07/Codex%20Calixtinus.pdf">traduzione della guida</a>, Yale; <a href="https://www.swisstopo.admin.ch/en/time-management">swisstopo</a>; <a href="https://iris.unibs.it/retrieve/ddc633e4-3c03-4e2e-e053-3705fe0a4c80/Minetti%20JAP%202002.pdf">Minetti e altri, 2002</a>.</p>
+</div></article>
+</section>
+
+<section id="v-cifra" class="strum" hidden>
+<h1>Macchina cifrante</h1>
+<div class="quadro">
+<svg viewBox="-155 -155 310 310" aria-hidden="true"><g id="ci-e"></g><g id="ci-i"></g><circle r="26" fill="#1a1240"/></svg>
+<p class="lett" id="ci-g"></p><p class="sotto" id="ci-d"></p>
+<input type="range" id="ci-r" min="0" max="25" value="3" aria-label="Chiave, da 0 a 25">
+<div class="tasti"><button id="ci-c" aria-pressed="true">Cifra</button><button id="ci-x" aria-pressed="false">Decifra</button></div>
+<div class="messaggio" style="text-align:left;margin-top:18px"><label for="ci-in" id="ci-tl">Messaggio da nascondere</label><textarea id="ci-in" autocomplete="off" spellcheck="false">Ci vediamo al bar per una briscola</textarea><h2>Risultato</h2><output id="ci-o" for="ci-in ci-r"></output></div>
+<div class="tasti"><button class="si" id="ci-k">Copia il risultato</button><button id="ci-t" hidden>Trova la chiave</button></div>
+<p class="msg" id="ci-m" role="status"></p>
+</div>
+<div class="uso"><h2>Come si usa</h2>
+<ol>
+<li>Scegli la <b>chiave</b> con il cursore: è il numero di posti di cui si sposta ogni lettera. Con la chiave 3 la A diventa D.</li>
+<li>Scrivi il messaggio e manda a un amico il risultato. La chiave digliela a voce.</li>
+<li>Per leggere una risposta premi <b>Decifra</b>, incolla il testo e metti la stessa chiave.</li>
+<li>Non hai la chiave? Premi <b>Trova la chiave</b>: la macchina prova tutte le 25 possibilità e sceglie quella che somiglia di più all'italiano.</li>
+</ol>
+<p>Sul disco, ogni lettera dell'anello giallo diventa quella viola che le sta sotto. Gli accenti si perdono, mentre numeri e punteggiatura restano come sono.</p>
+<p>Va bene per giocare, non per i segreti veri: si rompe in un attimo, come mostra l'ultimo pulsante. Quello che scrivi resta sul tuo dispositivo.</p>
+</div>
+<article class="storia"><h2>La storia del cifrario di Cesare</h2><div>
+<p>Giulio Cesare, racconta Svetonio, quando doveva scrivere cose riservate spostava ogni lettera di tre posti: la A diventava D. Augusto, più pigro, si accontentava di un posto solo.</p>
+<p>Per l'epoca bastava. A smontare questi cifrari fu nel IX secolo il filosofo arabo al-Kindi, con un'idea semplice: in ogni lingua certe lettere tornano più spesso di altre. Se nel messaggio cifrato la più frequente è la H, in italiano probabilmente nasconde una E, una A o una I. Il pulsante «Trova la chiave» fa lo stesso ragionamento.</p>
+<p>La risposta fu cambiare chiave a ogni lettera, seguendo una parola segreta. Lo propose nel 1553 il bresciano Giovan Battista Bellaso, ma il cifrario porta il nome di un altro, il francese Blaise de Vigenère.</p>
+<p>Il metodo di Cesare, però, non è mai andato in pensione. Nei suoi pizzini Bernardo Provenzano usava una variante con i numeri, dove la A era 4 e la B era 5. Gli investigatori la decifrarono, e nel 2006 contribuì alla sua cattura.</p>
+<p class="fonti">Fonti: <a href="https://en.wikipedia.org/wiki/Caesar_cipher">Caesar cipher</a> e <a href="https://en.wikipedia.org/wiki/Giovan_Battista_Bellaso">Giovan Battista Bellaso</a> su Wikipedia.</p>
+</div></article>
+</section>
 </main>
-<script src="strumenti.js?v=1"></script>
+<script src="strumenti.js?v=2"></script>
+<script src="suono.js?v=1"></script>
+<script src="misure.js?v=1"></script>
+<script src="pagine.js?v=1"></script>
 </body>
 </html>
