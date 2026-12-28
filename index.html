@@ -82,6 +82,8 @@ button.carta:disabled{cursor:default}
 .punti b{display:block;font:900 48px/1 Besley,serif}
 details{background:#fff;color:var(--ink);border-radius:18px;padding:12px 18px}
 summary{font-weight:800;cursor:pointer;padding:6px 0}
+#v-briscola .vai{grid-column:1/-1;margin:-6px 0 4px}
+.vai button{background:none;border:0;padding:8px 0;color:var(--sole);font-size:17px;text-decoration:underline;text-underline-offset:4px}
 #storia{grid-column:1/-1;margin-top:40px;padding-top:36px;border-top:3px solid var(--sole);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 48px}
 #storia h2{grid-column:1/-1;font-size:clamp(30px,4.5vw,48px)}
 #storia .ricordo{font:700 clamp(22px,2.7vw,32px)/1.35 Besley,Georgia,serif;color:var(--sole);margin:0}
@@ -141,6 +143,7 @@ summary{font-weight:800;cursor:pointer;padding:6px 0}
 
 <section id="v-briscola" class="gioco" hidden>
 <h1>Briscola</h1>
+<p class="vai"><button id="bs">Leggi la storia della briscola</button></p>
 <div id="tav"><div class="mano pc" id="hp" aria-hidden="true"></div><div class="mezzo"><div class="posta" id="posta"></div><div class="mazzo" id="mazzo"></div></div><p class="msg" id="bm" role="status" style="text-align:center;margin:0"></p><div class="mano" id="hm"></div></div>
 <div class="lato"><div class="punti" id="pt"></div><p id="vin" style="font-weight:700"></p><div class="tasti"><button id="bn">Nuova partita</button></div>
 <details><summary>Regole e punti</summary><p>Si gioca una carta a testa e non c'è obbligo di rispondere al seme. Prende la briscola più alta; se non ci sono briscole, prende la carta più alta del seme giocato per primo. Chi prende pesca per primo e apre la mano dopo.</p><p>Asso 11, tre 10, re 4, cavallo 3, fante 2; le altre carte valgono 0 e contano in ordine di numero. I punti in tutto sono 120: vince chi arriva almeno a 61.</p></details></div>
@@ -316,6 +319,8 @@ function prendi(){
 }
 $('hm').onclick=e=>{const c=e.target.closest('button');if(c&&!c.disabled)gioca(0,+c.dataset.c)};
 $('bn').onclick=e=>sicuro(e.currentTarget,!S.bri.fine&&S.bri.pio+S.bri.ppc>0,()=>{S.bri=nuovaB();passo()});
+
+$('bs').onclick=()=>$('storia').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 
 /* ---------- Cruciverba ---------- */
 const PAROLE=`ARTE|Ne esistono nove, contando anche il fumetto
