@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8">
 <title>Giochi di Spidar</title>
-<meta name="description" content="Tre giochi in italiano da fare nel browser: sudoku con tre livelli, briscola a carte italiane contro il computer e cruciverba sempre nuovi. Pagina colorata con grandi titoli e carte illustrate, adatta a telefono e computer. Passatempi, solitari, parole crociate.">
+<meta name="description" content="Giochi in italiano da fare nel browser: sudoku con tre livelli, briscola a carte italiane contro il computer, cruciverba sempre nuovi e quesiti dai giochi matematici. Pagina colorata con grandi titoli e carte illustrate, adatta a telefono e computer. Passatempi, solitari, parole crociate.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc933'/%3E%3Ctext x='16' y='25' text-anchor='middle' font-family='Georgia,serif' font-weight='900' font-size='26' fill='%231a1240'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@700;900&family=Manrope:wght@500;700;800&display=swap">
 <style>
-:root{color-scheme:light;--ink:#1a1240;--sole:#ffc933;--viola:#5a2be0;--rosa:#ff8cc0;--verde:#0b7a75;--bg:var(--sole);--fg:var(--ink)}
+:root{color-scheme:light;--ink:#1a1240;--sole:#ffc933;--viola:#5a2be0;--rosa:#ff8cc0;--verde:#0b7a75;--arancio:#ff8a3d;--bg:var(--sole);--fg:var(--ink)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:500 16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
 body[data-v=sudoku]{--bg:var(--viola);--fg:#fff}
 body[data-v=briscola]{--bg:var(--verde);--fg:#fff}
 body[data-v=cruciverba]{--bg:var(--rosa)}
+body[data-v=matematica]{--bg:var(--arancio)}
 h1,h2{font-family:Besley,Georgia,serif;font-weight:900;margin:0;line-height:1.05}
 a{color:inherit}
 button{font:700 16px/1.2 Manrope,system-ui,sans-serif;color:var(--ink);cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--sole);outline-offset:2px}
-body[data-v=menu] :focus-visible,body[data-v=cruciverba] :focus-visible{outline-color:var(--ink)}
+body[data-v=menu] :focus-visible,body[data-v=cruciverba] :focus-visible,body[data-v=matematica] :focus-visible{outline-color:var(--ink)}
 nav{display:flex;flex-wrap:wrap;gap:0 20px;max-width:1200px;margin:auto;padding:10px 16px}
 nav a{font-weight:700;padding:10px 0;text-underline-offset:4px}
 nav a:not([aria-current]){text-decoration-thickness:1px}
@@ -28,13 +29,14 @@ main{max-width:1200px;margin:auto;padding:8px 16px 48px}
 /* menu */
 #v-menu h1{font-size:clamp(56px,11vw,120px);letter-spacing:-.03em}
 #v-menu>p{font-size:20px;font-weight:700;margin:8px 0 28px}
-#porte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#porte{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 #porte a{border-radius:24px;padding:24px;text-decoration:none;color:#fff;background:var(--viola);display:flex;flex-direction:column;gap:6px;transition:transform .15s}
 #porte a:nth-child(2){background:var(--verde)}
 #porte a:nth-child(3){background:var(--rosa);color:var(--ink)}
+#porte a:nth-child(4){background:var(--arancio);color:var(--ink)}
 #porte a:hover{transform:translateY(-6px)}
 #porte svg{width:100%;height:auto;margin-bottom:12px}
-#porte h2{font-size:32px}
+#porte h2{font-size:clamp(24px,2.3vw,30px)}
 #porte b{margin-top:auto;padding-top:14px;text-decoration:underline;text-underline-offset:4px}
 /* giochi */
 .gioco{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px 40px;align-items:start}
@@ -109,6 +111,31 @@ summary{font-weight:800;cursor:pointer;padding:6px 0}
 .def h2{font-size:22px;margin:0 0 6px}.def h2:nth-of-type(2){margin-top:18px}
 .def button{display:block;width:100%;text-align:left;border:0;background:none;font-weight:500;padding:8px;border-radius:8px;line-height:1.4}
 .def button.qui{background:var(--sole)}.def button.ok{color:#6a6485;text-decoration:line-through}
+/* matematica */
+#v-matematica h1{font-size:clamp(40px,6vw,64px)}
+#v-matematica .intro{max-width:68ch;font-size:18px;margin:12px 0 24px}
+.barra{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.barra p{margin:0;font-weight:800}
+#v-matematica .tasti button[aria-pressed=true]{background:var(--ink);color:#fff}
+#mc{margin:12px 0 22px;font-weight:700;min-height:1.5em}
+#ml{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+#ml article{background:#fff;border-radius:20px;padding:24px}
+#ml h2{font-size:25px;margin:4px 0 10px}
+#ml .gara{font-weight:800;font-size:14px;color:#a33a00;margin:0}
+#ml p{margin:0 0 14px}
+#ml form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#ml input{width:140px;font:700 18px Manrope,sans-serif;color:var(--ink);padding:9px 14px;min-height:46px;border:2px solid var(--ink);border-radius:12px;background:#fff}
+#ml form button{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:12px 18px;min-height:46px}
+#ml .esito{font-weight:800;margin:12px 0 0;min-height:1.5em}
+#ml .si .esito{color:#0a6b3c}#ml .no .esito{color:#b3002d}
+#ml .si input{border-color:#0a6b3c;background:#e3f8ea}#ml .no input{border-color:#b3002d}
+#ml .perche{background:#fff1e6;border-radius:12px;padding:12px 16px;margin:10px 0 0}
+#ml .sotto{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0 0;font-size:15px}
+#ml .sotto button{background:none;border:0;padding:8px 0;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+#ml .sotto a{padding:8px 0;font-weight:700;text-underline-offset:3px}
+.nota{max-width:75ch;font-size:15px;margin:28px 0 0}
+@media(max-width:1000px){#porte{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){#ml{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.gioco{grid-template-columns:minmax(0,1fr)}#porte{grid-template-columns:minmax(0,1fr)}#porte a{display:grid;grid-template-columns:110px minmax(0,1fr);column-gap:18px;padding:18px;align-content:center}#porte svg{grid-row:1/5;margin:0;align-self:center}#porte p{margin:0}}
 #porte p{margin:0}
 @media(max-width:600px){nav a:nth-child(n+3){display:none}#porte h2{font-size:25px}.gioco h1{font-size:34px}}
@@ -122,7 +149,7 @@ summary{font-weight:800;cursor:pointer;padding:6px 0}
 <symbol id="s2" viewBox="0 0 40 40"><path d="M20 1l4 6v18h-8V7z" fill="#7cc4ff" stroke="#1a1240" stroke-width="2" stroke-linejoin="round"/><path d="M20 6v18" stroke="#1a1240"/><path d="M10 26h20" stroke="#1a1240" stroke-width="6" stroke-linecap="round"/><path d="M10 26h20" stroke="#ffc933" stroke-width="3" stroke-linecap="round"/><path d="M20 28v8" stroke="#2342c9" stroke-width="5" stroke-linecap="round"/></symbol>
 <symbol id="s3" viewBox="0 0 40 40"><path d="M16 38l-4-22c-1-9 3-14 8-14s9 5 8 14l-4 22z" fill="#2f9e44" stroke="#1a1240" stroke-width="2" stroke-linejoin="round"/><path d="M17 10l4 3M23 17l-5 3M18 25l4 2" stroke="#ffe07a" stroke-width="3" stroke-linecap="round"/></symbol>
 </defs></svg>
-<nav id="nav"><a href="https://spidermarblog.wordpress.com/">Torna a Spidar</a><a href="#menu">Tutti i giochi</a><a href="#sudoku">Sudoku</a><a href="#briscola">Briscola</a><a href="#cruciverba">Cruciverba</a></nav>
+<nav id="nav"><a href="https://spidermarblog.wordpress.com/">Torna a Spidar</a><a href="#menu">Tutti i giochi</a><a href="#sudoku">Sudoku</a><a href="#briscola">Briscola</a><a href="#cruciverba">Cruciverba</a><a href="#matematica">Matematica</a></nav>
 <main>
 <section id="v-menu">
 <h1>Giochi</h1><p>Una pausa tra uno scritto e l'altro.</p>
@@ -130,6 +157,7 @@ summary{font-weight:800;cursor:pointer;padding:6px 0}
 <a href="#sudoku"><svg id="i0" viewBox="0 0 240 190" aria-hidden="true"></svg><h2>Sudoku</h2><p>Tre livelli, note e aiuti.</p><b>Gioca a sudoku</b></a>
 <a href="#briscola"><svg id="i1" viewBox="-10 2 254 201" aria-hidden="true"></svg><h2>Briscola</h2><p>Una sfida a due contro il computer.</p><b>Gioca a briscola</b></a>
 <a href="#cruciverba"><svg id="i2" viewBox="0 0 240 190" aria-hidden="true"></svg><h2>Cruciverba</h2><p>Parole dai temi del blog, schema sempre nuovo.</p><b>Gioca al cruciverba</b></a>
+<a href="#matematica"><svg id="i3" viewBox="0 0 240 190" aria-hidden="true"></svg><h2>Matematica</h2><p>Quesiti dalle semifinali e finali dei giochi della Bocconi.</p><b>Prova i quesiti</b></a>
 </div>
 </section>
 
@@ -172,7 +200,17 @@ summary{font-weight:800;cursor:pointer;padding:6px 0}
 <div><div id="cg" role="group" aria-label="Schema del cruciverba"></div><div id="ora" aria-live="polite"></div><div id="tas"></div></div>
 <div class="lato"><div class="tasti"><button id="cc">Controlla</button><button id="cl">Svela lettera</button><button id="cn">Nuovo schema</button></div><p class="msg" id="cm" role="status"></p><div class="def" id="def"></div></div>
 </section>
+
+<section id="v-matematica" hidden>
+<h1>Giochi matematici</h1>
+<p class="intro">Ventiquattro quesiti nati nelle semifinali e nelle finali nazionali dei Campionati Internazionali di Giochi Matematici, organizzati in Italia dal Centro PRISTEM dell'Università Bocconi. Scrivi la risposta: il controllo è immediato.</p>
+<div class="barra"><div class="tasti" id="mf" role="group" aria-label="Categoria"></div><p id="mp" role="status"></p></div>
+<p id="mc"></p>
+<div id="ml"></div>
+<p class="nota">I testi sono riscritti con parole nostre e possono avere personaggi e situazioni diversi dall'originale; numeri e soluzioni sono gli stessi delle gare. Sotto ogni quesito c'è il link al testo ufficiale. Questa pagina non è collegata all'Università Bocconi.</p>
+</section>
 </main>
+<script src="quesiti.js?v=1"></script>
 <script>
 {
 const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n);
@@ -546,6 +584,50 @@ $('cc').onclick=()=>{const s=S.cru;s.bad=Object.keys(s.val).filter(q=>s.val[q]!=
 $('cl').onclick=()=>{const s=S.cru;if(!s.fine)lettera(s.w[s.p].a[s.i])};
 $('cn').onclick=e=>sicuro(e.currentTarget,!S.cru.fine&&Object.keys(S.cru.val).length>0,()=>{S.cru=creaCru(S.cru.w.map(x=>x.a));montaC()});
 
+/* ---------- Giochi matematici (dati in quesiti.js) ---------- */
+const CAT={C1:'prima e seconda media',C2:'terza media e prima superiore',L1:'seconda, terza e quarta superiore',L2:'quinta superiore e primo biennio di università',GP:'grande pubblico, dal terzo anno di università in poi',HC:'alta competizione, per chi si è già qualificato di recente alla finale internazionale'};
+const chiave=q=>q.g+'-'+q.n,cats=q=>Object.keys(GARE[q.g].p).filter(c=>q.n>=GARE[q.g].p[c][0]&&q.n<=GARE[q.g].p[c][1]);
+// Accetta anche "69.999", "69 999" e l'unità di misura scritta dopo il numero.
+const numero=t=>{const m=t.trim().toLowerCase().match(/^(\d{1,3}(?:[.\s']\d{3})+|\d+)(?:[.,]0+)?\s*(?:€|[a-zà-ú³²]+[0-9³²]?\.?)?$/);return m?+m[1].replace(/\D/g,''):NaN};
+$('mf').innerHTML=['Tutte',...Object.keys(CAT)].map(c=>`<button data-c="${c}">${c}</button>`).join('');
+$('ml').innerHTML=QUESITI.map((q,i)=>{const g=GARE[q.g],c=cats(q);return`<article data-i="${i}" aria-labelledby="mt${i}">
+<p class="gara">${g.nome} (${g.data}), quesito ${q.n}<br>${c.length>1?'Categorie':'Categoria'} ${c.join(', ')}</p><h2 id="mt${i}">${q.t}</h2><p>${q.q}</p>
+<form autocomplete="off"><input id="mr${i}" inputmode="numeric" maxlength="20" aria-labelledby="mt${i}" placeholder="Risposta"><span>${q.u}</span><button>Verifica</button></form>
+<p class="esito" role="status"></p><p class="perche" hidden></p>
+<div class="sotto"><button type="button">Mostra la soluzione</button><a href="${g.url}" target="_blank" rel="noopener">Testo ufficiale (PDF)</a></div></article>`}).join('');
+const attese={};
+function conto(){
+  const m=S.mat,v=QUESITI.filter(q=>m.cat==='Tutte'||cats(q).includes(m.cat)),ok=v.filter(q=>m.ok[chiave(q)]).length;
+  $('mp').textContent=ok===v.length?`Tutti risolti: ${ok} su ${v.length}!`:`Risolti: ${ok} su ${v.length}`;
+}
+function esito(i,come){ // come: 'ok', 'no', 'vista' oppure ''
+  const a=$('ml').children[i],q=QUESITI[i],p=a.querySelector('.perche');
+  a.className=come==='ok'?'si':come==='no'?'no':'';
+  a.querySelector('.esito').textContent=come==='ok'?'Esatto!':come==='no'?'Non è questa, riprova.':come==='num'?'Scrivi la risposta come numero intero.':'';
+  const vista=come==='ok'||come==='vista';p.hidden=!vista;
+  p.textContent=vista?(come==='vista'?`Risposta: ${q.r.map(x=>x.toLocaleString('it-IT')).join(' oppure ')}${q.u?' '+q.u:''}. `:'')+q.s:'';
+  a.querySelector('.sotto button').hidden=vista;
+}
+function verifica(i){
+  clearTimeout(attese[i]);const t=$('mr'+i).value,q=QUESITI[i],k=chiave(q);
+  if(!t.trim())return esito(i,'');
+  const n=numero(t);if(Number.isNaN(n))return esito(i,'num');
+  const ok=q.r.includes(n);if(ok&&!S.mat.viste[k])S.mat.ok[k]=String(n);
+  esito(i,ok?'ok':'no');conto();salva();
+}
+function disM(){
+  const m=S.mat;[...$('mf').children].forEach(b=>b.ariaPressed=b.dataset.c===m.cat);
+  $('mc').textContent=m.cat==='Tutte'?'All\'incirca in ordine di difficoltà, dai più semplici ai più impegnativi.':`${m.cat}: ${CAT[m.cat]}.`;
+  [...$('ml').children].forEach((a,i)=>a.hidden=m.cat!=='Tutte'&&!cats(QUESITI[i]).includes(m.cat));conto();salva();
+}
+$('mf').onclick=e=>{const b=e.target.closest('button');if(b){S.mat.cat=b.dataset.c;disM()}};
+$('ml').addEventListener('submit',e=>{e.preventDefault();verifica(+e.target.closest('article').dataset.i)});
+$('ml').addEventListener('input',e=>{const i=+e.target.closest('article').dataset.i;clearTimeout(attese[i]);
+  if(!$('ml').children[i].querySelector('.perche').hidden&&S.mat.viste[chiave(QUESITI[i])])return;
+  esito(i,'');attese[i]=setTimeout(()=>verifica(i),700)});
+$('ml').addEventListener('click',e=>{const b=e.target.closest('.sotto button');if(!b)return;const i=+b.closest('article').dataset.i,k=chiave(QUESITI[i]);
+  clearTimeout(attese[i]);if(!S.mat.ok[k])S.mat.viste[k]=1;$('mr'+i).value='';esito(i,'vista');salva()});
+
 /* ---------- Tastiera, viste, avvio ---------- */
 const FR={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
 addEventListener('keydown',e=>{
@@ -565,21 +647,25 @@ addEventListener('keydown',e=>{
     e.preventDefault()}
 });
 function mostra(){
-  const h=location.hash.slice(1);vista=['sudoku','briscola','cruciverba'].includes(h)?h:'menu';
+  const h=location.hash.slice(1);vista=['sudoku','briscola','cruciverba','matematica'].includes(h)?h:'menu';
   document.body.dataset.v=vista;
-  for(const v of['menu','sudoku','briscola','cruciverba'])$('v-'+v).hidden=v!==vista;
+  for(const v of['menu','sudoku','briscola','cruciverba','matematica'])$('v-'+v).hidden=v!==vista;
   document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+vista?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(vista==='sudoku'){S.sud||=creaSudoku('Facile');disS()}
   if(vista==='briscola'){S.bri||=nuovaB();passo()}
   if(vista==='cruciverba'){S.cru||=creaCru();montaC()}
+  if(vista==='matematica')disM();
   scrollTo(0,0);
 }
 const mini=(q,f)=>q.map((r,y)=>[...r].map((c,x)=>c===' '?'':f(c,x,y)).join('')).join('');
 $('i0').innerHTML='<rect x="30" y="5" width="180" height="180" rx="14" fill="#1a1240"/>'+mini(['5.3','.7.','6.9'],(c,x,y)=>`<rect x="${37+x*57}" y="${12+y*57}" width="52" height="52" rx="6" fill="${x===1&&y===1?'#ffc933':'#fff'}"/>${c==='.'?'':`<text x="${63+x*57}" y="${51+y*57}" text-anchor="middle" font-size="36" font-weight="800" fill="#1a1240">${c}</text>`}`);
 $('i1').innerHTML=[[10,'-14 60 190',14],[20,'0 120 190',2],[9,'14 180 190',14]].map(([c,r,y],i)=>`<g transform="rotate(${r}) translate(${27+i*44} ${y+12}) scale(.86)">${carta(c).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`).join('');
 $('i2').innerHTML=mini(['  G','SPIDAR','  O','  C','  O'],(c,x,y)=>`<rect x="${8+x*38}" y="${1+y*38}" width="35" height="35" rx="5" fill="${y===1&&x===2?'#ffc933':'#fff'}"/><text x="${25.5+x*38}" y="${27+y*38}" text-anchor="middle" font-size="24" font-weight="800" fill="#1a1240">${c}</text>`);
+$('i3').innerHTML=[1,2,3,4].map((k,y)=>[...Array(k).keys()].map(x=>`<circle cx="${120+(x-(k-1)/2)*46}" cy="${26+y*45}" r="19" fill="${y===3&&x===3?'#fff':['#5a2be0','#ffc933','#0b7a75','#ff8cc0'][y]}" stroke="#1a1240" stroke-width="3"/>`).join('')).join('')+'<text x="189" y="170" text-anchor="middle" font-size="26" font-weight="800" fill="#1a1240">?</text>';
 function avvia(){
   try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch{}
+  S.mat||={cat:'Tutte',ok:{},viste:{}};
+  QUESITI.forEach((q,i)=>{const n=S.mat.ok[chiave(q)];if(n!==undefined){$('mr'+i).value=n;esito(i,'ok')}});
   addEventListener('hashchange',mostra);mostra();
 }
 avvia();
